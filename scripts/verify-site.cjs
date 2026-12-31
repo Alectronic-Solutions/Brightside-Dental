@@ -36,10 +36,10 @@ async page => {
   page.on('request', r => { if (r.method() !== 'GET') posts.push(r.url()); });
   await page.getByRole('button', { name: 'Send request' }).click();
   check('form shows 5 errors', await page.locator('[aria-invalid="true"]').count() === 5);
-  await page.getByRole('textbox', { name: 'Full Name' }).fill('Demo Visitor');
-  await page.getByRole('textbox', { name: 'Phone Number' }).fill('9165550100');
-  await page.getByRole('textbox', { name: 'Email Address' }).fill('demo@example.com');
-  await page.getByRole('combobox', { name: 'Service Needed' }).selectOption('general-checkup');
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Demo Visitor');
+  await page.getByRole('textbox', { name: 'Phone number' }).fill('9165550100');
+  await page.getByRole('textbox', { name: 'Email address' }).fill('demo@example.com');
+  await page.getByRole('combobox', { name: 'What do you need?' }).selectOption('general-checkup');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Send request' }).click();
   const done = page.getByRole('heading', { name: 'Demo request complete' });

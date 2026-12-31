@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-teal: #2d9e8f;
+  --color-teal: #137a6e;
   --color-teal-dark: #1e7268;
   --color-teal-light: #e3f4f0;
   --color-field: #137a6e;
@@ -79,11 +79,28 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8; /* same edges as the header */
   }
 
   .section-y {
-    @apply py-16 sm:py-24 md:py-32;
+    @apply py-16 sm:py-24 md:py-28;
+  }
+
+  .title-lg {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center font-semibold text-navy underline decoration-2 underline-offset-[6px] hover:text-teal-field;
+  }
+
+  /* Rows split by rules: the site's plain list */
+  .rows {
+    border-top: 2px solid var(--color-navy);
+  }
+  .rows > * {
+    border-bottom: 1px solid rgba(14, 31, 61, 0.15);
   }
 
 }
@@ -119,16 +136,10 @@
   outline-color: var(--color-sun);
 }
 
-/* Keep focused controls clear of the fixed header and service booking bar. */
+/* Keep focused controls clear of the sticky header. */
 :focus { scroll-margin-block: 110px 100px; }
 @media (max-width: 767px) {
   input, select, textarea { font-size: 16px; }
-}
-body:has(.service-booking-bar) footer {
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
-}
-@media (min-width: 1024px) {
-  body:has(.service-booking-bar) footer { padding-bottom: 0; }
 }
 
 /* Respect reduced motion preferences */

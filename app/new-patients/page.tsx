@@ -1,348 +1,165 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { Block } from "@/components/ui/Block";
 import { Button } from "@/components/ui/Button";
-import { PatientIcon3D, type PatientIconName } from "@/components/ui/PatientIcon3D";
 import { IMAGES } from "@/lib/images";
 import { PRACTICE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "New Patients",
   description:
-    "New to Brightside Dental in Sacramento, CA? Learn what to expect on your first visit, our accepted insurance plans, financing, and how to access the patient portal.",
+    "New to Brightside Dental in Sacramento, CA? Learn what to expect on your first visit, how insurance works, ways to pay over time, and what to bring.",
   alternates: { canonical: "/new-patients" },
 };
 
-const TIMELINE: { icon: PatientIconName; title: string; detail: string }[] = [
+const STEPS = [
   {
-    icon: "calendar",
     title: "Book online or call",
     detail: "Pick a time that works for you. We confirm every request within one hour during office hours.",
   },
   {
-    icon: "clipboard",
-    title: "Fill out forms",
-    detail: "We'll email you a secure link to complete your paperwork before you arrive. No clipboard in the waiting room.",
+    title: "Fill out forms at home",
+    detail: "We email you a secure link for your health history and insurance details. It takes about ten minutes, and there is no clipboard in the waiting room.",
   },
   {
-    icon: "exam",
-    title: "Your first appointment",
+    title: "Come in for about an hour",
     detail: "A full exam, digital X-rays, and a cleaning. Then we go over anything we found and what it would cost.",
   },
   {
-    icon: "reminder",
-    title: "Ongoing care",
-    detail: "After that, you get appointment reminders by text and can reschedule or see your records in the patient portal.",
+    title: "Hear from us by text",
+    detail: "After that, you get appointment reminders by text. Reply to move your visit.",
   },
 ];
 
-const COVERAGE_NOTES = [
+const COVERAGE = [
   {
-    title: "We file your claims",
-    detail: "Claims go straight to your insurer from our office, so you are not waiting on a reimbursement check.",
-  },
-  {
-    title: "Benefits checked first",
+    title: "We check your benefits first",
     detail: "Before any treatment we confirm your annual maximum and how much of it you have left.",
   },
   {
-    title: "Cleanings often covered",
+    title: "We file the claims",
+    detail: "Claims go straight to your insurer from our office, so you are not waiting on a reimbursement check.",
+  },
+  {
+    title: "Cleanings are often covered",
     detail: "Many PPO plans pay for two cleanings a year in full, along with exams and X-rays.",
   },
 ];
 
-const BRING_LIST = [
+const BRING = [
   "A photo ID",
   "Your dental insurance card",
   "A list of the medications you take",
   "Your previous dentist's name, so we can request recent X-rays",
 ];
 
-const PORTAL_FEATURES: { icon: PatientIconName; label: string }[] = [
-  { icon: "folder", label: "Records and X-rays" },
-  { icon: "calendar", label: "Book or reschedule" },
-  { icon: "receipt", label: "Pay a bill online" },
-  { icon: "chat", label: "Message the office" },
-];
-
 export default function NewPatientsPage() {
   return (
     <>
       <PageHero
-        title="New patient information"
-        subtitle="How to book, what to fill out ahead of time, and what happens at your first appointment. We go over costs with you before any treatment is scheduled."
+        title="Your first visit"
+        subtitle="How to book, what to fill out ahead of time, and what happens when you get here. We go over costs with you before any treatment is scheduled."
         image={IMAGES.office.smile2}
       >
         <Button href="/contact" size="lg">
-          Book Your First Visit
+          Book a visit
         </Button>
         <Button href={PRACTICE.phoneHref} size="lg" variant="ghost">
           Call {PRACTICE.phone}
         </Button>
       </PageHero>
 
-      {/* First visit timeline */}
-      <section className="bg-offwhite section-y">
-        <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              Becoming a patient, step by step
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-warmgray">
-              Plan on about an hour for the first appointment. Everything
-              before it can be done from your phone.
-            </p>
-          </Block>
-
-          <div className="relative mt-12 sm:mt-16">
-            {/* dashed connector running behind the icons on desktop */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[60px] hidden border-t-hair border-dashed border-teal/40 lg:block"
-            />
-            <ol className="mx-auto grid max-w-md gap-10 sm:max-w-none sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4 lg:gap-6">
-            {TIMELINE.map((step, i) => (
-              <Block
-                as="li"
-                key={step.title}
-               
-                className="relative text-center"
-              >
-                <div className="relative z-10 mx-auto w-fit bg-offwhite px-4">
-                  <PatientIcon3D
-                    name={step.icon}
-                    className="h-20 w-20 drop-shadow-[0_10px_14px_rgba(14,31,61,0.10)] sm:h-[104px] sm:w-[104px] lg:h-[120px] lg:w-[120px]"
-                  />
-                </div>
-                <p className="mt-3 font-semibold text-teal-dark sm:mt-4">Step {i + 1}</p>
-                <h3 className="mt-1.5 text-lg font-semibold text-charcoal sm:text-xl">
-                  {step.title}
-                </h3>
-                <p className="mx-auto mt-2 max-w-xs leading-relaxed text-warmgray">
-                  {step.detail}
-                </p>
-              </Block>
-            ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* Insurance */}
-      <section id="insurance" className="scroll-mt-24 bg-white section-y">
-        <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <PatientIcon3D name="shield" className="mx-auto mb-4 h-20 w-20 sm:h-24 sm:w-24" />
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              Do you accept my insurance?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-warmgray">
-              We work with most PPO plans. Tell us who you have and we will check
-              your benefits before you book.
-            </p>
-          </Block>
-
-
-          <Block
-           
-            className="mx-auto mt-10 grid max-w-4xl gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[rgba(0,0,0,0.08)]"
-          >
-            {COVERAGE_NOTES.map((note) => (
-              <div key={note.title} className="text-center sm:px-6">
-                <h3 className="font-semibold text-charcoal">{note.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-warmgray">
-                  {note.detail}
-                </p>
-              </div>
-            ))}
-          </Block>
-
-          <Block
-           
-            className="mt-10 flex flex-col items-center gap-4 sm:mt-12"
-          >
-            <Button href="/contact" variant="outline">
-              Verify My Benefits
-            </Button>
-            <Link
-              href="/faq"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
-            >
-              More questions? See all FAQs
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[3px]"
-                aria-hidden="true"
-              />
-            </Link>
-          </Block>
-        </div>
-      </section>
-
-      {/* Financing */}
-      <section id="financing" className="scroll-mt-24 bg-teal-light section-y">
-        <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              Ways to pay over time
-            </h2>
-            <p className="mt-4 text-lg text-charcoal/70">
-              If you would rather not pay for treatment all at once, there are
-              two options.
-            </p>
-          </Block>
-
-          <div className="mx-auto mt-20 grid max-w-5xl gap-16 md:mt-24 md:grid-cols-2 md:gap-6">
-            <Block className="flex flex-col items-center rounded-2xl border-hair border-subtle bg-white px-6 pb-9 text-center shadow-card sm:px-10">
-              <PatientIcon3D name="card" className="-mt-14 h-28 w-28 drop-shadow-[0_10px_14px_rgba(14,31,61,0.10)]" />
-              <h3 className="mt-3 text-xl font-semibold text-charcoal sm:text-2xl">
-                Healthcare credit line
-              </h3>
-              <p className="mx-auto mt-3 max-w-sm leading-relaxed text-warmgray">
-                A credit line you can use for any treatment we
-                provide. Apply in minutes. Most decisions are instant.
-              </p>
-              <div className="mt-auto w-full pt-7">
-                <div className="border-t-hair border-subtle pt-6">
-                  <p className="text-3xl font-semibold tracking-tighter2 text-teal-dark">
-                    0% interest
-                  </p>
-                  <p className="mt-1 text-sm text-warmgray">
-                    for 12 months on qualifying treatment plans
-                  </p>
-                </div>
-              </div>
-            </Block>
-
-            <Block
-             
-              className="flex flex-col items-center rounded-2xl bg-navy px-6 pb-9 text-center shadow-card sm:px-10"
-            >
-              <PatientIcon3D name="coins" className="-mt-14 h-28 w-28 drop-shadow-[0_10px_14px_rgba(0,0,0,0.25)]" />
-              <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">
-                In-House Payment Plans
-              </h3>
-              <p className="mx-auto mt-3 max-w-sm leading-relaxed text-white/70">
-                We run these plans ourselves, so there is no outside lender and
-                no hard credit check. The cost of your treatment is split into
-                monthly payments.
-              </p>
-              <div className="mt-auto w-full pt-7">
-                <div className="border-t-hair border-subtle-dark pt-6">
-                  <p className="text-3xl font-semibold tracking-tighter2 text-sun">
-                    $99 down
-                  </p>
-                  <p className="mt-1 text-sm text-white/60">
-                    then monthly payments over the length of your treatment
-                  </p>
-                </div>
-              </div>
-            </Block>
-          </div>
-        </div>
-      </section>
-
-      {/* Before you arrive */}
       <section className="bg-white section-y">
-        <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              Paperwork and what to bring
-            </h2>
-          </Block>
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <h2 className="title-lg lg:sticky lg:top-28 lg:self-start">Four steps, one hour in the chair</h2>
+          <ol className="rows">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[3.25rem_1fr] gap-x-4 py-7 sm:grid-cols-[6rem_1fr] sm:py-9">
+                <span aria-hidden="true" className="font-display text-[3.5rem] font-extrabold leading-[0.8] text-teal-field sm:text-[5.5rem]">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-2xl sm:text-3xl">{step.title}</h3>
+                  <p className="mt-2 max-w-[48ch] text-lg">{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:mt-14 md:grid-cols-2 md:gap-6">
-            <Block className="flex flex-col items-center rounded-2xl border-hair border-subtle bg-offwhite px-6 py-9 text-center sm:px-10 sm:py-11">
-              <PatientIcon3D name="clipboard" className="h-20 w-20 sm:h-24 sm:w-24" />
-              <h3 className="mt-4 text-xl font-semibold text-charcoal sm:text-2xl">
-                New patient forms
-              </h3>
-              <p className="mx-auto mt-3 max-w-sm leading-relaxed text-warmgray">
-                Once your visit is booked, we email you a secure link to fill
-                out your health history and insurance details at home. It takes
-                about ten minutes.
-              </p>
-              <p className="mx-auto mt-5 inline-flex max-w-sm items-center gap-2.5 text-left text-sm text-charcoal/80">
-                <PatientIcon3D name="lock" className="h-8 w-8 shrink-0" />
-                <span>Sent through our secure patient system, not regular email.</span>
-              </p>
-              <div className="mt-auto pt-7">
-                <Button href="/contact">Book Your First Visit</Button>
+      <section id="insurance" className="scroll-mt-24 bg-teal-light section-y">
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <h2 className="title-lg">Do you take my insurance?</h2>
+            <p className="mt-5 max-w-[42ch] text-lg">
+              We work with most PPO plans. Tell us who you have and we will check your benefits before you book.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href="/contact" variant="outline">
+                Check my benefits
+              </Button>
+              <Link href="/faq" className="text-link">
+                All questions
+              </Link>
+            </div>
+          </div>
+          <div className="rows">
+            {COVERAGE.map((c) => (
+              <div key={c.title} className="py-6">
+                <h3 className="text-2xl">{c.title}</h3>
+                <p className="mt-2 max-w-[56ch]">{c.detail}</p>
               </div>
-            </Block>
-
-            <Block
-             
-              className="flex flex-col items-center rounded-2xl border-hair border-subtle bg-offwhite px-6 py-9 text-center sm:px-10 sm:py-11"
-            >
-              <PatientIcon3D name="folder" className="h-20 w-20 sm:h-24 sm:w-24" />
-              <h3 className="mt-4 text-xl font-semibold text-charcoal sm:text-2xl">
-                What to bring
-              </h3>
-              <ul className="mt-5 w-full max-w-sm divide-y divide-[rgba(0,0,0,0.08)] border-y-hair border-subtle text-left">
-                {BRING_LIST.map((item) => (
-                  <li key={item} className="flex items-baseline gap-3 py-3 text-[0.95rem] text-charcoal/85">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-teal" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Block>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Patient portal */}
-      <section className="bg-offwhite pb-16 sm:pb-24 md:pb-28">
+      <section id="financing" aria-labelledby="financing-title" className="on-dark scroll-mt-24 bg-navy text-white section-y">
         <div className="container-page">
-          <Block className="relative overflow-hidden rounded-2xl bg-navy">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(60% 80% at 85% 50%, rgba(45,158,143,0.22), rgba(14,31,61,0) 70%)",
-              }}
-            />
-            <div className="relative grid gap-10 px-5 py-10 sm:p-10 md:grid-cols-[1fr_1.1fr] md:items-center md:p-12 lg:p-14">
-              <div className="text-center md:text-left">
-                <h2 className="text-balance text-2xl font-semibold text-white sm:text-3xl">
-                  Manage your care from anywhere
-                </h2>
-                <p className="mx-auto mt-4 max-w-md leading-relaxed text-white/70 md:mx-0">
-                  Check your records, request an appointment, pay a bill, or
-                  send the office a message from your phone or computer.
-                </p>
-                <Button href={PRACTICE.patientPortalUrl || "/contact"} className="mt-7">
-                  {PRACTICE.patientPortalUrl ? "Log In to the Portal" : "Ask About Portal Access"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-              </div>
+          <h2 id="financing-title" className="title-lg !text-white">Two ways to pay over time</h2>
+          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+            <Plan figure="$99 down" name="Our own payment plan">
+              Then monthly payments over the length of your treatment. No outside lender and no hard credit check.
+            </Plan>
+            <Plan figure="0% interest" name="Healthcare credit line">
+              For 12 months on qualifying treatment plans. You apply in minutes, and most decisions are instant.
+            </Plan>
+          </div>
+          <p className="mt-10 text-white/80">Sample terms for this demo site.</p>
+        </div>
+      </section>
 
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4">
-                {PORTAL_FEATURES.map((f) => (
-                  <li
-                    key={f.label}
-                    className="flex flex-col items-center rounded-xl border-hair border-subtle-dark bg-white/[0.04] px-3 pb-5 pt-4 text-center sm:px-4 sm:pb-6"
-                  >
-                    <PatientIcon3D name={f.icon} className="h-16 w-16 sm:h-20 sm:w-20" />
-                    <span className="mt-2 text-sm leading-snug text-white/85 sm:text-[0.95rem]">
-                      {f.label}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Block>
+      <section className="bg-white section-y">
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <h2 className="title-lg">What to bring</h2>
+          <ul className="rows text-xl font-medium text-navy">
+            {BRING.map((item) => (
+              <li key={item} className="py-5">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <CTABanner
-        heading="Ready to become a patient?"
+        heading="Ready when you are"
         subtext="Request a time online and we will call to confirm, usually within the hour during office hours."
       />
     </>
+  );
+}
+
+function Plan({ figure, name, children }: { figure: string; name: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t-2 border-white/40 pt-6">
+      <h3 className="text-2xl !text-white">{name}</h3>
+      <p className="mt-4 whitespace-nowrap font-display text-[clamp(3.25rem,7.4vw,5.75rem)] font-extrabold leading-none tracking-[-0.04em] text-sun">
+        {figure}
+      </p>
+      <p className="mt-4 max-w-[42ch] text-lg">{children}</p>
+    </div>
   );
 }

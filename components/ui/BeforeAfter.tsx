@@ -124,18 +124,18 @@ export function BeforeAfter({
         </div>
       </div>
       {/* Kept below the photo so they never cover the area being compared. */}
-      <div className="mt-3 flex justify-center gap-2">
+      <div className="mt-4 flex gap-2">
         <button type="button" onClick={() => setPos(100)} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show before</button>
         <button type="button" onClick={() => setPos(0)} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show after</button>
       </div>
-      <figcaption className="mt-2 text-center text-xs text-warmgray">
+      <figcaption className="mt-3 text-sm">
         Representative case photo
         {credit.author ? ` by ${credit.author}` : ""} via{" "}
         <a
           href={credit.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-teal-dark"
+          className="underline underline-offset-2"
         >
           Wikimedia Commons
         </a>

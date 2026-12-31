@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import {
-  HeartHandshake,
-  ReceiptText,
-  MapPin,
-} from "lucide-react";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { Block } from "@/components/ui/Block";
 import { PageHero } from "@/components/sections/PageHero";
 import { IMAGES } from "@/lib/images";
 
@@ -19,61 +12,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const TEAM = [
-  {
-    image: IMAGES.team.drChen,
-    name: "Dr. Angela Chen",
-    title: "Lead Dentist and Founder",
-    credentials:
-      "Exams, fillings, crowns, implants and cosmetic work",
-    bio: "Dr. Chen started Brightside to do gentle, conservative care. She personally calls patients the evening after major procedures to check in.",
-  },
-  {
-    image: IMAGES.team.mariaReyes,
-    name: "Maria Reyes",
-    title: "Lead Dental Hygienist",
-    credentials: "Cleanings, gum care and nervous first visits",
-    bio: "Nervous patients often ask for Maria by name. She explains what she is doing as she goes and stops whenever you need a break.",
-  },
-  {
-    image: IMAGES.team.jordanTran,
-    name: "Jordan Tran",
-    title: "Patient Care Coordinator",
-    credentials: "Insurance, estimates and payment plans",
-    bio: "Jordan handles insurance and billing. Ask about your benefits and Jordan will go over the costs with you before you commit to anything.",
-  },
-];
-
 const VALUES = [
   {
-    Icon: HeartHandshake,
-    title: "Comfort First",
-    body: "Nitrous and oral sedation are available if you get nervous, and we keep warm blankets on hand. Nobody will rush you through a visit.",
+    title: "Nobody rushes you",
+    body: "Nitrous and oral sedation are available if you get nervous, and we keep warm blankets on hand. Raise a hand and we stop.",
   },
   {
-    Icon: ReceiptText,
-    title: "No-Surprise Billing",
-    body: "Before we schedule anything, you get a written treatment plan with your insurance already applied, so you know what you will owe.",
+    title: "The bill matches the paper",
+    body: "Before we schedule anything, you get a written plan with your insurance already applied, so you know what you will owe.",
   },
   {
-    Icon: MapPin,
-    title: "Community Roots",
-    body: "Most of our team lives in Sacramento too. Plenty of our patients are people we also run into at the grocery store.",
+    title: "We live here too",
+    body: "Most of our team lives in Sacramento. Plenty of our patients are people we also run into at the grocery store.",
   },
 ];
 
-const GALLERY = [
-  { label: "Reception", image: IMAGES.office.reception, h: "h-52" },
-  { label: "Treatment Room", image: IMAGES.office.treatmentRoom, h: "h-[17rem]" },
-  { label: "Consultation Suite", image: IMAGES.office.consultation, h: "h-60" },
-  { label: "Modern Equipment", image: IMAGES.office.equipment, h: "h-48" },
-  { label: "Patient Lounge", image: IMAGES.office.waiting, h: "h-64" },
-  { label: "Digital Imaging", image: IMAGES.office.imaging, h: "h-52" },
-  { label: "Smile Results", image: IMAGES.office.smile1, h: "h-56" },
-  { label: "Happy Patients", image: IMAGES.office.smile2, h: "h-60" },
+const ROOMS = [
+  { label: "Where you wait", image: IMAGES.office.waiting, wide: true },
+  { label: "Where we talk it over", image: IMAGES.office.consultation, wide: false },
+  { label: "Where the work happens", image: IMAGES.office.treatmentRoom, wide: false },
+  { label: "Where you see your own scan", image: IMAGES.office.imaging, wide: true },
 ];
 
 export default function AboutPage() {
+  const { drChen, mariaReyes, jordanTran } = IMAGES.team;
   return (
     <>
       <PageHero
@@ -82,134 +44,69 @@ export default function AboutPage() {
         image={IMAGES.office.reception}
       />
 
-      {/* Meet the team */}
-      <section id="team" className="scroll-mt-24 bg-offwhite section-y">
+      <section id="team" className="scroll-mt-24 bg-white section-y">
         <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              The people you will see at every visit
-            </h2>
-            <p className="mt-4 text-lg text-warmgray">
-              We keep the team small, so you see the same faces each time you
-              come in.
-            </p>
-          </Block>
+          <h2 className="title-lg max-w-[16ch]">The people you will see at every visit</h2>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {TEAM.map((member, i) => (
-              <Block
-                key={member.name}
-               
-                className="group overflow-hidden rounded-2xl border-hair border-subtle bg-white shadow-card transition-shadow hover:shadow-card-hover"
-              >
-                {/* Headshot */}
-                <div className="relative h-56 w-full overflow-hidden">
-                  <Image
-                    src={member.image.src}
-                    alt={member.image.alt}
-                    fill
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  {/* bottom fade */}
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent" />
-                </div>
-
-                <div className="p-6 text-center">
-                  <h3 className="text-lg font-semibold text-charcoal">
-                    {member.name}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-medium text-teal-dark">
-                    {member.title}
-                  </p>
-                  <p className="mt-3 text-[0.8rem] leading-relaxed text-warmgray">
-                    {member.credentials}
-                  </p>
-                  <p className="mt-4 leading-relaxed text-charcoal/78 text-[0.95rem]">
-                    {member.bio}
-                  </p>
-                </div>
-              </Block>
-            ))}
+          <div className="mt-12 grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
+            <Photo image={drChen} className="h-[320px] sm:h-[460px]" sizes="(min-width: 768px) 620px, 100vw" />
+            <Bio name="Dr. Angela Chen" role="Dentist and founder" big>
+              Dr. Chen started Brightside to do gentle, conservative care. She handles exams, fillings, crowns, implants
+              and cosmetic work, and she calls you herself the evening after a big procedure.
+            </Bio>
           </div>
-        </div>
-      </section>
 
-      {/* Practice values */}
-      <section className="bg-white section-y">
-        <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              What we won&apos;t cut corners on
-            </h2>
-          </Block>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {VALUES.map((value, i) => (
-              <Block
-                key={value.title}
-               
-                className="rounded-2xl border-hair border-subtle bg-offwhite p-7 text-center transition-shadow hover:shadow-card"
-              >
-                <value.Icon className="mx-auto h-7 w-7 text-teal" strokeWidth={1.5} />
-                <h3 className="mt-5 text-xl font-semibold text-charcoal">
-                  {value.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-warmgray">
-                  {value.body}
-                </p>
-              </Block>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Office gallery with real images */}
-      <section className="bg-offwhite section-y">
-        <div className="container-page">
-          <Block className="flex flex-col items-center gap-4 text-center">
-            <div className="max-w-2xl">
-              <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-                Inside our Sacramento office
-              </h2>
+          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-20 md:pl-[12%]">
+            <div>
+              <Photo image={mariaReyes} className="h-[380px] sm:h-[440px]" sizes="(min-width: 640px) 460px, 100vw" />
+              <Bio name="Maria Reyes" role="Hygienist">
+                Nervous patients ask for Maria by name. She explains what she is doing as she goes and stops whenever you
+                need a break.
+              </Bio>
             </div>
-            <Link
-              href="/gallery"
-              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
-            >
-              See the full gallery
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[3px]"
-                aria-hidden="true"
-              />
-            </Link>
-          </Block>
+            <div className="sm:pt-20">
+              <Photo image={jordanTran} className="h-[380px] sm:h-[440px]" sizes="(min-width: 640px) 460px, 100vw" />
+              <Bio name="Jordan Tran" role="Front desk, insurance and billing">
+                Ask Jordan what your plan covers. You will go over the whole cost together before you commit to
+                anything.
+              </Bio>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <Block
-           
-            className="mt-12 columns-2 gap-4 md:columns-4 [&>*]:mb-4"
-          >
-            {GALLERY.map((item) => (
-              <div
-                key={item.label}
-                className={`relative ${item.h} break-inside-avoid overflow-hidden rounded-xl border-hair border-subtle`}
-              >
-                <Image
-                  src={item.image.thumb}
-                  alt={item.image.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-                {/* label overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/75 to-transparent p-3 pt-8">
-                  <span className="block text-xs font-medium text-white/90">
-                    {item.label}
-                  </span>
-                </div>
+      <section className="bg-teal-light section-y">
+        <div className="container-page">
+          <h2 className="title-lg">What we won&apos;t cut corners on</h2>
+          <div className="rows mt-10">
+            {VALUES.map((v) => (
+              <div key={v.title} className="grid gap-2 py-7 md:grid-cols-2 md:gap-14 md:py-9">
+                <h3 className="text-[clamp(1.6rem,3vw,2.4rem)]">{v.title}</h3>
+                <p className="max-w-[52ch] text-lg">{v.body}</p>
               </div>
             ))}
-          </Block>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white section-y">
+        <div className="container-page">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 className="title-lg max-w-[14ch]">Have a look around first</h2>
+            <Link href="/gallery" className="text-link">
+              See the full gallery
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-5">
+            {ROOMS.map((r) => (
+              <figure key={r.label} className={r.wide ? "sm:col-span-3" : "sm:col-span-2"}>
+                <div className="relative h-60 overflow-hidden rounded-3xl bg-teal-light sm:h-80">
+                  <Image src={r.image.thumb} alt={r.image.alt} fill className="object-cover" sizes="(min-width: 640px) 60vw, 100vw" />
+                </div>
+                <figcaption className="mt-3 font-semibold text-navy">{r.label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -221,3 +118,20 @@ export default function AboutPage() {
   );
 }
 
+function Photo({ image, className, sizes }: { image: { src: string; alt: string }; className: string; sizes: string }) {
+  return (
+    <div className={`relative overflow-hidden rounded-3xl bg-teal-light ${className}`}>
+      <Image src={image.src} alt={image.alt} fill className="object-cover object-top" sizes={sizes} />
+    </div>
+  );
+}
+
+function Bio({ name, role, big, children }: { name: string; role: string; big?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={big ? "" : "mt-5"}>
+      <h3 className={big ? "text-[clamp(2rem,4vw,3rem)]" : "text-3xl"}>{name}</h3>
+      <p className="mt-1 font-semibold text-teal-field">{role}</p>
+      <p className={`mt-3 max-w-[46ch] ${big ? "text-lg" : ""}`}>{children}</p>
+    </div>
+  );
+}

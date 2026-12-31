@@ -27,10 +27,10 @@ const DAY_LABELS: Record<FormValues["preferredDay"], string> = {
 };
 
 const inputBase =
-  "w-full rounded-md border-hair bg-white px-4 py-3 text-charcoal placeholder:text-warmgray/60 transition-colors focus:outline-none focus:ring-2 focus:ring-teal/40 min-h-[48px]";
+  "w-full min-h-[52px] rounded-xl border bg-white px-4 py-3 text-navy placeholder:text-warmgray";
 
 function serviceLabel(value: string) {
-  if (value === "general-checkup") return "General checkup";
+  if (value === "general-checkup") return "Checkup and cleaning";
   if (value === "not-sure") return "Not sure yet";
   return SERVICES.find((s) => s.slug === value)?.name ?? value;
 }
@@ -56,10 +56,10 @@ export function AppointmentForm() {
   const onSubmit = (data: FormValues) => setSent(data);
 
   const fieldError = (name: keyof FormValues) =>
-    errors[name] ? "border-red-400 focus:ring-red-300" : "border-subtle";
+    errors[name] ? "border-red-700" : "border-navy/50";
 
   return (
-    <div className="rounded-2xl border-hair border-subtle bg-offwhite p-6 shadow-card sm:p-8">
+    <div>
         {sent ? (
           <div className="py-4">
             <span className="grid h-14 w-14 place-items-center rounded-full bg-teal-field text-white">
@@ -104,10 +104,10 @@ export function AppointmentForm() {
             className="space-y-5"
           >
             <div>
-              <h2 className="text-2xl font-semibold text-charcoal">
+              <h2 className="text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold">
                 Request an appointment
               </h2>
-              <p className="mt-1 text-sm text-warmgray">
+              <p className="mt-3 max-w-[52ch]">
                 This is a demo form, so nothing you type is sent. For a dental
                 emergency a real office would want you to call{" "}
                 <a href={PRACTICE.phoneHref} className="font-medium text-teal-dark hover:underline">
@@ -118,7 +118,7 @@ export function AppointmentForm() {
             </div>
 
             {/* Full name */}
-            <Field label="Full Name" required error={errors.fullName?.message}>
+            <Field label="Full name" required error={errors.fullName?.message}>
               <input
                 type="text"
                 autoComplete="name"
@@ -131,7 +131,7 @@ export function AppointmentForm() {
             {/* Phone + email */}
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
-                label="Phone Number"
+                label="Phone number"
                 required
                 error={errors.phone?.message}
               >
@@ -146,7 +146,7 @@ export function AppointmentForm() {
                   })}
                 />
               </Field>
-              <Field label="Email Address" required error={errors.email?.message}>
+              <Field label="Email address" required error={errors.email?.message}>
                 <input
                   type="email"
                   autoComplete="email"
@@ -165,7 +165,7 @@ export function AppointmentForm() {
 
             {/* Current patient radios */}
             <fieldset>
-              <legend className="mb-1.5 text-sm font-medium text-charcoal">Are you a current patient?</legend>
+              <legend className="mb-1.5 font-semibold text-navy">Are you a current patient?</legend>
               <div className="flex gap-3">
                 {([
                   { value: "yes", label: "Yes" },
@@ -178,7 +178,7 @@ export function AppointmentForm() {
                       className="peer sr-only"
                       {...register("currentPatient")}
                     />
-                    <span className="block cursor-pointer rounded-md border-hair border-subtle bg-white py-2.5 text-center text-sm font-medium text-warmgray transition-colors peer-checked:border-teal peer-checked:bg-teal-light peer-checked:text-teal-dark peer-focus-visible:ring-2 peer-focus-visible:ring-teal/40">
+                    <span className="block cursor-pointer rounded-xl border-2 border-navy bg-white py-2.5 text-center font-semibold text-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-navy">
                       {opt.label}
                     </span>
                   </label>
@@ -188,9 +188,9 @@ export function AppointmentForm() {
 
             {/* Preferred day + time */}
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Preferred Day">
+              <Field label="Preferred day">
                 <select
-                  className={cn(inputBase, "border-subtle")}
+                  className={cn(inputBase, "border-navy/50")}
                   {...register("preferredDay")}
                 >
                   <option value="mon-thu">Mon to Thu</option>
@@ -198,9 +198,9 @@ export function AppointmentForm() {
                   <option value="either">Any weekday</option>
                 </select>
               </Field>
-              <Field label="Preferred Time">
+              <Field label="Preferred time">
                 <select
-                  className={cn(inputBase, "border-subtle")}
+                  className={cn(inputBase, "border-navy/50")}
                   {...register("preferredTime")}
                 >
                   <option value="morning">Morning</option>
@@ -210,7 +210,7 @@ export function AppointmentForm() {
             </div>
 
             {/* Service */}
-            <Field label="Service Needed" required error={errors.service?.message}>
+            <Field label="What do you need?" required error={errors.service?.message}>
               <select
                 className={cn(inputBase, fieldError("service"))}
                 defaultValue=""
@@ -219,32 +219,32 @@ export function AppointmentForm() {
                 <option value="" disabled>
                   Select a service…
                 </option>
-                <option value="general-checkup">General Checkup</option>
+                <option value="general-checkup">Checkup and cleaning</option>
                 {SERVICES.map((s) => (
                   <option key={s.slug} value={s.slug}>
                     {s.name}
                   </option>
                 ))}
-                <option value="not-sure">Not Sure</option>
+                <option value="not-sure">Not sure</option>
               </select>
             </Field>
 
             {/* Insurance */}
-            <Field label="Insurance Provider">
+            <Field label="Dental insurance">
               <input
                 type="text"
                 placeholder="Plan name, or leave blank"
-                className={cn(inputBase, "border-subtle")}
+                className={cn(inputBase, "border-navy/50")}
                 {...register("insurance")}
               />
             </Field>
 
             {/* Message */}
-            <Field label="Message / Reason for Visit">
+            <Field label="Anything we should know?">
               <textarea
                 rows={4}
                 placeholder="Tell us briefly what's going on…"
-                className={cn(inputBase, "resize-none border-subtle")}
+                className={cn(inputBase, "resize-none border-navy/50")}
                 {...register("message")}
               />
             </Field>
@@ -256,12 +256,12 @@ export function AppointmentForm() {
                   type="checkbox"
                   aria-invalid={Boolean(errors.consent)}
                   aria-describedby={errors.consent ? "consent-error" : undefined}
-                  className="mt-1 h-4 w-4 shrink-0 accent-teal"
+                  className="mt-1 h-5 w-5 shrink-0 accent-teal"
                   {...register("consent", {
                     required: "Please check this box so we can contact you",
                   })}
                 />
-                <span className="text-sm text-warmgray">
+                <span className="text-[0.95rem]">
                   I agree to be contacted by phone, text, or email about this
                   request. I will not include insurance ID numbers or detailed
                   medical history here.
@@ -307,7 +307,7 @@ function Field({
   }) : children;
   return (
     <div className="block">
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-charcoal">
+      <label htmlFor={id} className="mb-1.5 block font-semibold text-navy">
         {label}
         {required && <span className="text-teal"> *</span>}
       </label>

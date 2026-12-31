@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { Block } from "@/components/ui/Block";
 import { BeforeAfter } from "@/components/ui/BeforeAfter";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { SERVICES } from "@/lib/constants";
@@ -21,71 +19,39 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        title="A closer look at Brightside Dental"
+        title="Look around"
         subtitle="Photos of our office and team, plus before-and-after examples for each service."
         image={IMAGES.office.treatmentRoom}
       />
 
       <section className="bg-white section-y">
         <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              A closer look at the space and the people in it
-            </h2>
-            <p className="mt-4 text-lg text-warmgray">
-              Filter by office or team to see where you&apos;ll be and who
-              you&apos;ll be seeing during your visit.
-            </p>
-          </Block>
-
-          <div className="mt-10">
-            <GalleryGrid />
-          </div>
+          <GalleryGrid />
         </div>
       </section>
 
-      <section className="bg-offwhite section-y">
+      <section className="on-dark bg-navy text-white section-y">
         <div className="container-page">
-          <Block className="mx-auto max-w-2xl text-center">
-            <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
-              Drag to see the difference
-            </h2>
-            <p className="mt-4 text-lg text-warmgray">
-              Representative results for each of our services.
-            </p>
-          </Block>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 [&>*]:min-w-0">
+          <h2 className="title-lg !text-white">Drag to see the difference</h2>
+          <p className="mt-4 max-w-[52ch] text-lg">Representative cases for each service, not our patients.</p>
+          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-6 [&>*]:min-w-0">
             {SERVICES.map((service, i) => {
               const content = getServiceContent(service.slug);
               if (!content || !IMAGES.beforeAfter[service.slug]) return null;
               return (
-                <Block key={service.slug}>
+                <div key={service.slug} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+                  <h3 className="mb-4 text-2xl !text-white">
+                    <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[6px]">
+                      {service.name}
+                    </Link>
+                  </h3>
                   <BeforeAfter
                     beforeLabel={content.beforeLabel}
                     afterLabel={content.afterLabel}
                     photos={IMAGES.beforeAfter[service.slug]}
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
-                  <div className="mt-4 flex flex-col items-center gap-2 text-center">
-                    <div className="w-full">
-                      <h3 className="text-lg font-semibold text-charcoal">
-                        {service.name}
-                      </h3>
-                      <p className="text-sm text-warmgray">{service.tagline}</p>
-                    </div>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
-                    >
-                      Learn more
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[3px]"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </Block>
+                </div>
               );
             })}
           </div>

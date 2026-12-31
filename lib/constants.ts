@@ -23,22 +23,11 @@ export const PRACTICE = {
     "Sat and Sun": "Closed",
   },
   email: "hello@brightside.example",
-  /** Patient portal login URL. While blank, the portal button links to the
-   *  contact page instead. */
-  patientPortalUrl: "",
 } as const;
-
-export type ServiceIcon =
-  | "tooth"
-  | "sparkles"
-  | "anchor"
-  | "smile"
-  | "zap";
 
 export interface Service {
   slug: string;
   name: string;
-  icon: ServiceIcon;
   tagline: string;
   description: string;
 }
@@ -47,7 +36,6 @@ export const SERVICES: Service[] = [
   {
     slug: "general-dentistry",
     name: "General Dentistry",
-    icon: "tooth",
     tagline: "Checkups, cleanings, and fillings for every age",
     description:
       "Routine cleanings and exams, plus fillings and crowns when you need them.",
@@ -55,7 +43,6 @@ export const SERVICES: Service[] = [
   {
     slug: "cosmetic-dentistry",
     name: "Cosmetic Dentistry",
-    icon: "sparkles",
     tagline: "Whitening, veneers, and bonding that look natural",
     description:
       "Veneers, whitening, bonding, and smile makeovers planned around your face, so the result still looks like you.",
@@ -63,7 +50,6 @@ export const SERVICES: Service[] = [
   {
     slug: "dental-implants",
     name: "Dental Implants",
-    icon: "anchor",
     tagline: "A permanent fix that feels like your own tooth",
     description:
       "Replace a missing tooth with an implant and crown that you brush and floss like the rest of your teeth.",
@@ -71,7 +57,6 @@ export const SERVICES: Service[] = [
   {
     slug: "invisalign",
     name: "Clear Aligners",
-    icon: "smile",
     tagline: "Straighten your teeth without anyone noticing you're doing it",
     description:
       "Clear aligners for teens and adults. They are hard to spot, and you take them out to eat.",
@@ -79,7 +64,6 @@ export const SERVICES: Service[] = [
   {
     slug: "emergency-dentistry",
     name: "Emergency Dentistry",
-    icon: "zap",
     tagline: "Same-day appointments available",
     description:
       "Toothache, broken tooth, lost crown? We hold emergency slots open every day we are open.",

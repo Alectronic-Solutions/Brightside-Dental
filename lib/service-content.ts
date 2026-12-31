@@ -27,7 +27,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         title: "Comprehensive exam",
         detail:
-          "We review your history, check each tooth and your gums, screen for oral cancer, and take digital X-rays only when clinically needed. Our sensors use about 90% less radiation than older film.",
+          "We review your history, check each tooth and your gums, screen for oral cancer, and take digital X-rays only when clinically needed.",
       },
       {
         title: "Professional cleaning",
@@ -60,7 +60,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         q: "Are dental X-rays safe?",
-        a: "Yes. Our digital sensors use up to 90% less radiation than traditional film, and we use a thyroid collar and only take images when there is a clinical reason. A full set of digital X-rays exposes you to less radiation than a cross-country flight.",
+        a: "Yes. The dose is small. We use digital sensors, which need less radiation than older film, and we only take images when there is a clinical reason. Tell us if you are pregnant.",
       },
       {
         q: "What if I have not been to a dentist in years?",
