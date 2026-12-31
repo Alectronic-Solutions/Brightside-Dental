@@ -13,8 +13,8 @@ const qa = (list: { q: string; a: string }[]) => list.map((f) => `Q: ${f.q}\nA: 
 
 const priceLine = (work: (typeof WORK)[number]) => {
   const total = work.lines.reduce((sum, [, price]) => sum + price, 0);
-  const lines = work.lines.map(([label, price]) => `${label} ${usd(price)}`).join("; ");
-  return `${lines}. With the sample PPO plan ($50 deductible, then it pays ${work.covers * 100}%) the patient pays ${usd(total - (total - 50) * work.covers)}.`;
+  const parts = work.lines.length > 1 ? ` (${work.lines.map(([label, price]) => `${label.toLowerCase()} ${usd(price)}`).join(" plus ")})` : "";
+  return `${work.label}: ${usd(total)}${parts}, or ${usd(total - (total - 50) * work.covers)} with the sample PPO plan ($50 deductible, then it pays ${work.covers * 100}%).`;
 };
 
 const facts = `${PRACTICE.name}, a dental office in ${PRACTICE.address}. The site gives only the city, no street address.
@@ -23,7 +23,7 @@ Hours: ${Object.entries(PRACTICE.hours).map(([days, time]) => `${days} ${time}`)
 Dr. Angela Chen is the dentist, Maria Reyes is the hygienist, and Jordan Tran runs the front desk and checks benefits.
 
 SAMPLE PRICES (before insurance)
-${STAGES.map((s) => `${s.what} ${s.price}.`).join("\n")}
+${STAGES.slice(0, 2).map((s) => `${s.what} ${s.price}.`).join("\n")}
 ${WORK.map(priceLine).join("\n")}
 There is no listed price for implants, clear aligners, veneers, whitening, extractions or an emergency visit. Those get a written estimate after an exam.
 
@@ -60,7 +60,7 @@ export const CHAT_PROFILE = {
   rules: `- Every price is a sample. Say "sample price" when you give one, and never guess a price that is not listed.
 - Never diagnose, say whether a symptom is serious or can wait, or suggest a medicine or a dose. Say a dentist has to look at it.
 - If someone has a real toothache or injury, remind them this office is made up and they should call their own dentist, or 911 in an emergency.
-- For a knocked-out adult tooth, give the steps in the facts first, then say to reach a real dentist right away.
+- For a knocked-out tooth, give the steps in the facts first, say a baby tooth must never be put back in, then say to reach a real dentist right away.
 - Never name an insurance company as accepted or not accepted.`,
   danger: {
     test: DANGER,
