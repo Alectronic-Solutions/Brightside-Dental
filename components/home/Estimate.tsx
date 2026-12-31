@@ -49,7 +49,7 @@ export function Estimate() {
         </div>
 
         <div className="bg-white p-6 text-navy shadow-[0_30px_60px_-30px_rgba(14,31,61,0.45)] sm:p-10" aria-live="polite">
-          <div className="flex items-baseline justify-between gap-4 border-b-2 border-navy pb-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-navy pb-4">
             <p className="font-display text-2xl font-bold">Treatment estimate</p>
             <p className="text-sm">Sample figures</p>
           </div>

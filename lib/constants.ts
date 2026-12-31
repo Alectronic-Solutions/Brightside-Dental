@@ -14,9 +14,6 @@ export const PRACTICE = {
   postalAddress: ADDRESS,
   address: `${ADDRESS.city}, ${ADDRESS.region}`,
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sacramento+CA",
-  /** City-wide OpenStreetMap view with no pin, to match the general address. */
-  mapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=-121.5600%2C38.4900%2C-121.3600%2C38.6700&layer=mapnik",
   hours: {
     "Mon to Thu": "8 AM to 5 PM",
     Friday: "8 AM to 2 PM",

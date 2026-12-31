@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
@@ -96,7 +95,6 @@ export default async function ServiceDetailPage({
           Book a visit
         </Button>
         <Button href={PRACTICE.phoneHref} size="lg" variant="ghost">
-          <Phone className="h-5 w-5" aria-hidden="true" />
           Call {PRACTICE.phone}
         </Button>
       </PageHero>

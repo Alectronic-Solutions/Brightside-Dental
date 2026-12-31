@@ -21,8 +21,8 @@ const link = "inline-flex min-h-9 items-center underline-offset-4 hover:underlin
 export function Footer() {
   return (
     <footer className="on-dark bg-navy text-white">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:py-20">
-        <div>
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:py-20">
+        <div className="col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-[34ch] text-white/80">
             A made-up dental office. This site is a demo by{" "}
@@ -45,7 +45,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="text-lg text-white">Reach us</h2>
           <ul className="mt-3 text-white/80">
             <li><a href={PRACTICE.smsHref} className={link}>Text {PRACTICE.phone}</a></li>

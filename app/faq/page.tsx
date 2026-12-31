@@ -33,7 +33,7 @@ export default function FAQPage() {
     ...serviceGroups.map(({ service, content }) => ({
       id: service.slug,
       label: service.name,
-      title: service.tagline,
+      title: service.name,
       href: `/services/${service.slug}`,
       items: content!.faqs,
     })),

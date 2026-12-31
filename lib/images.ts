@@ -27,8 +27,8 @@ export const IMAGES = {
     mariaReyes: {
       src: `${BASE_PATH}/images/team/maria-reyes.webp`,
       alt: "Maria Reyes, Lead Dental Hygienist",
-      width: 800,
-      height: 1200,
+      width: 640,
+      height: 590,
     },
     jordanTran: {
       src: `${BASE_PATH}/images/team/jordan-tran.webp`,

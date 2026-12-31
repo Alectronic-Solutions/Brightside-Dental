@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppointmentForm } from "@/components/contact/AppointmentForm";
+import { AreaMap } from "@/components/contact/AreaMap";
 import { OpenNow } from "@/components/ui/OpenNow";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
@@ -59,13 +60,8 @@ export default function ContactPage() {
               We see patients from Sacramento, Elk Grove, Roseville, Folsom, West Sacramento, Rancho Cordova and Citrus
               Heights.
             </p>
-            <div className="relative mt-5 h-72 overflow-hidden rounded-3xl bg-teal-light">
-              <iframe
-                title={`Map of ${PRACTICE.address}`}
-                src={PRACTICE.mapEmbedUrl}
-                className="absolute inset-0 h-full w-full border-0"
-                loading="lazy"
-              />
+            <div className="mt-5">
+              <AreaMap />
             </div>
             <a href={PRACTICE.mapsUrl} className="text-link mt-3">
               Open Sacramento in Google Maps
