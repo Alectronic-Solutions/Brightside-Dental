@@ -27,6 +27,14 @@ const SECTIONS = [
     ),
   },
   {
+    title: "The AI Chat",
+    content: (
+      <p className="text-warmgray">
+        Questions you type into the chat go to a service run by Alectronic Solutions on Cloudflare, where an AI model writes the answer. The messages are not saved. To stop abuse, the service counts messages for the day under a scrambled version of your IP address, then wipes the count. Please don&apos;t type health details or anything private.
+      </p>
+    ),
+  },
+  {
     title: "Phone and Email",
     content: (
       <p className="text-warmgray">
@@ -65,7 +73,7 @@ export default function PrivacyPolicyPage() {
     <>
       <PageHero
         title="Privacy Policy"
-        subtitle="This is a demo site. Nothing you type into it is sent or saved."
+        subtitle="This is a demo site. The form sends nothing, and the AI chat does not save what you type."
       />
 
       <div className="bg-white">

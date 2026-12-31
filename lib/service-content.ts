@@ -272,7 +272,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         q: "My tooth got knocked out. What do I do?",
-        a: "Handle it by the crown, not the root. Gently rinse it, and if you can, place it back in the socket or keep it in milk. Then call us immediately. A tooth re-implanted within an hour has the best chance of being saved.",
+        a: "For an adult tooth, hold it by the crown, not the root. Gently rinse it, and if you can, place it back in the socket or keep it in milk. Then call us immediately. Never put a baby tooth back in. A tooth re-implanted within an hour has the best chance of being saved.",
       },
       {
         q: "Can you really see me the same day?",

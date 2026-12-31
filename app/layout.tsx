@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PRACTICE, SITE_URL } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
+import { Chat } from "@/components/chat/Chat";
 import DemoNotice from "./DemoNotice";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -83,6 +84,7 @@ export default function RootLayout({
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <Chat />
       </body>
     </html>
   );
