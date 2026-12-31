@@ -7,8 +7,10 @@ const ADDRESS = {
 
 export const PRACTICE = {
   name: "Brightside Dental",
-  phone: "(209) 366-4287",
-  phoneHref: "tel:+12093664287",
+  // 555-01xx numbers are reserved for fiction, so this can never ring a real person.
+  phone: "(916) 555-0142",
+  phoneHref: "tel:+19165550142",
+  smsHref: "sms:+19165550142",
   postalAddress: ADDRESS,
   address: `${ADDRESS.city}, ${ADDRESS.region}`,
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sacramento+CA",
@@ -16,25 +18,14 @@ export const PRACTICE = {
   mapEmbedUrl:
     "https://www.openstreetmap.org/export/embed.html?bbox=-121.5600%2C38.4900%2C-121.3600%2C38.6700&layer=mapnik",
   hours: {
-    "Mon–Thu": "8:00 AM – 5:00 PM",
-    Friday: "8:00 AM – 2:00 PM",
-    "Sat–Sun": "Closed",
+    "Mon to Thu": "8 AM to 5 PM",
+    Friday: "8 AM to 2 PM",
+    "Sat and Sun": "Closed",
   },
-  email: "hello@brightsidedental.com",
-  googleRating: 4.9,
-  reviewCount: 312,
-  yearsInPractice: 20,
-  patientsServed: "8,400+",
-  founded: 2006,
+  email: "hello@brightside.example",
   /** Patient portal login URL. While blank, the portal button links to the
    *  contact page instead. */
   patientPortalUrl: "",
-  /** Social profiles. Point at the platform home pages until the practice has
-   *  real accounts; the footer only renders icons for entries that have a URL. */
-  social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://www.instagram.com/",
-  },
 } as const;
 
 export type ServiceIcon =
@@ -79,7 +70,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "invisalign",
-    name: "Invisalign",
+    name: "Clear Aligners",
     icon: "smile",
     tagline: "Straighten your teeth without anyone noticing you're doing it",
     description:

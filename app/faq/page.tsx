@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { Block } from "@/components/ui/Block";
 import { Accordion } from "@/components/ui/Accordion";
 import { FaqJumpNav } from "@/components/faq/FaqJumpNav";
 import { SERVICES } from "@/lib/constants";
@@ -60,10 +59,9 @@ export default function FAQPage() {
       />
 
       <PageHero
-        label="FAQ"
         title="Frequently asked questions"
         subtitle="Answers to the questions patients ask us most about insurance, cost, first visits, and each of our services. If yours isn't here, call the office."
-        bgImage={IMAGES.office.consultation.src}
+        image={IMAGES.office.consultation}
       />
 
       <FaqJumpNav
@@ -83,8 +81,7 @@ export default function FAQPage() {
               aria-labelledby={`${id}-heading`}
               className="scroll-mt-24"
             >
-              <AnimatedSection className="mx-auto max-w-2xl text-center">
-                <SectionLabel className="justify-center">{label}</SectionLabel>
+              <Block className="mx-auto max-w-2xl text-center">
                 <h2
                   id={`${id}-heading`}
                   className="text-balance text-2xl text-charcoal sm:text-3xl md:text-4xl"
@@ -103,13 +100,13 @@ export default function FAQPage() {
                     />
                   </Link>
                 )}
-              </AnimatedSection>
-              <AnimatedSection
-                delay={0.1}
+              </Block>
+              <Block
+               
                 className="mx-auto mt-8 w-full max-w-3xl sm:mt-10"
               >
-                <Accordion items={items} defaultOpen={null} align="center" />
-              </AnimatedSection>
+                <Accordion items={items} />
+              </Block>
             </section>
           ))}
         </div>

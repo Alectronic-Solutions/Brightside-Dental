@@ -5,8 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { ServiceIcon3D } from "@/components/ui/ServiceIcon3D";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { Block } from "@/components/ui/Block";
 import { SERVICES } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 import { cn } from "@/lib/cn";
@@ -15,7 +14,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Dental Services in Sacramento, CA",
   description:
-    "Explore Brightside Dental's services in Sacramento, CA: general and cosmetic dentistry, dental implants, Invisalign, and same-day emergency care for the whole family.",
+    "Explore Brightside Dental's services in Sacramento, CA: general and cosmetic dentistry, dental implants, clear aligners, and same-day emergency care for the whole family.",
   alternates: { canonical: "/services" },
 };
 
@@ -40,16 +39,14 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        label="Our Services"
         title="Our dental services"
         subtitle="Everything from six-month cleanings to implants and smile makeovers, handled by one team in our Sacramento office."
-        bgImage={IMAGES.services.general.src}
+        image={IMAGES.office.imaging}
       />
 
       <section className="bg-offwhite section-y">
         <div className="container-page">
-          <AnimatedSection className="mx-auto max-w-2xl text-center">
-            <SectionLabel className="justify-center">What we treat</SectionLabel>
+          <Block className="mx-auto max-w-2xl text-center">
             <h2 className="text-balance text-display-sm font-bold text-charcoal">
               Find the care you need
             </h2>
@@ -57,16 +54,16 @@ export default function ServicesPage() {
               Pick a service to see how a visit works, who it suits, and the
               questions patients ask us most often.
             </p>
-          </AnimatedSection>
+          </Block>
 
           <div className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-6">
             {SERVICES.map((service, i) => {
               const img = SERVICE_IMAGES[i];
               const wide = i >= 3;
               return (
-                <AnimatedSection
+                <Block
                   key={service.slug}
-                  delay={(i % 3) * 0.06}
+                 
                   className={cn("flex", SPANS[i])}
                 >
                   <Link
@@ -120,12 +117,12 @@ export default function ServicesPage() {
                       </span>
                     </div>
                   </Link>
-                </AnimatedSection>
+                </Block>
               );
             })}
           </div>
 
-          <AnimatedSection delay={0.1} className="pt-12 text-center sm:pt-14">
+          <Block className="pt-12 text-center sm:pt-14">
             <Link
               href="/faq"
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
@@ -136,7 +133,7 @@ export default function ServicesPage() {
                 aria-hidden="true"
               />
             </Link>
-          </AnimatedSection>
+          </Block>
         </div>
       </section>
 

@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Navigation } from "lucide-react";
 import { AppointmentForm } from "@/components/contact/AppointmentForm";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { ContactIcon3D } from "@/components/ui/ContactIcon3D";
-import { InsuranceBadges } from "@/components/ui/InsuranceBadges";
+import { PageHero } from "@/components/sections/PageHero";
 import { PRACTICE } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Contact & Book an Appointment in Sacramento, CA",
   description:
-    "Book your appointment at Brightside Dental in Sacramento, CA. Request a visit online, find our hours and location, or call (209) 366-4287.",
+    "Book your appointment at Brightside Dental in Sacramento, CA. Request a visit online, find our hours and location, or call (916) 555-0142.",
   alternates: { canonical: "/contact" },
 };
 
@@ -29,38 +27,11 @@ const SERVICE_AREAS = [
 export default function ContactPage() {
   return (
     <>
-      {/* Header band */}
-      <section className="relative overflow-hidden bg-navy pb-12 pt-28 md:pt-40">
-        <Image
-          src={IMAGES.office.reception.src}
-          alt=""
-          aria-hidden="true"
-          fill
-          className="object-cover object-center opacity-20"
-          priority
-          sizes="100vw"
-        />
-        <div aria-hidden className="absolute inset-0 bg-navy/75" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(55% 65% at 50% 50%, rgba(45,158,143,0.18), transparent 70%)",
-          }}
-        />
-        <div className="container-page relative text-center">
-          <SectionLabel tone="light" className="justify-center">Contact</SectionLabel>
-          <h1 className="mx-auto mt-3 max-w-2xl text-balance text-display-sm font-bold text-white">
-            Book an appointment
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-balance text-lg text-white/70">
-            Send a request below and we will call to confirm a time, usually
-            within the hour during office hours. In pain right now? Call us
-            directly.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Book a visit"
+        subtitle="Send a request and we will call to confirm a time. In pain right now? Call us directly."
+        image={IMAGES.office.waiting}
+      />
 
       <section className="bg-offwhite section-y">
         {/* On phones the left column dissolves (display: contents) so the
@@ -125,16 +96,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Insurance */}
-            <div className="order-5 rounded-2xl border-hair border-subtle bg-white p-6 text-center shadow-card lg:order-none">
-              <h2 className="text-lg font-semibold text-charcoal">
-                Most major PPO plans accepted
-              </h2>
-              <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-warmgray">
-                We verify your benefits before your first visit, at no charge.
-              </p>
-              <InsuranceBadges className="mt-5" />
-            </div>
           </div>
 
           {/* Form */}
@@ -151,7 +112,6 @@ export default function ContactPage() {
             <div className="flex flex-col items-center gap-4 text-center">
               <ContactIcon3D name="pin" className="h-20 w-20" />
               <div>
-                <SectionLabel className="justify-center">Local to Sacramento</SectionLabel>
                 <h2 className="mt-2 text-xl font-semibold text-charcoal sm:text-2xl">
                   Serving the following areas
                 </h2>
@@ -199,7 +159,7 @@ function ContactCard({
         name={icon}
         className="h-16 w-16 transition-transform duration-300 group-hover:-translate-y-0.5"
       />
-      <span className="mt-2 block text-xs font-medium uppercase tracking-wide text-warmgray">
+      <span className="mt-2 block text-sm font-medium text-warmgray">
         {label}
       </span>
       <span className="mt-0.5 block max-w-full font-semibold text-charcoal [overflow-wrap:anywhere] group-hover:text-teal-dark xl:text-[15px]">

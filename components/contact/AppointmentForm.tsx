@@ -2,8 +2,7 @@
 
 import { useState, useCallback, useId, cloneElement, isValidElement, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, Phone, Mail, Clock } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SERVICES, PRACTICE } from "@/lib/constants";
 import { cn } from "@/lib/cn";
@@ -21,14 +20,6 @@ interface FormValues {
   consent: boolean;
 }
 
-/**
- * Where requests go. Set NEXT_PUBLIC_FORM_ENDPOINT to any form service that
- * accepts a JSON POST (Formspree, Basin, Getform, a serverless function...).
- * Without it, the form opens the visitor's email app with the request filled
- * in and addressed to the office, so requests still arrive.
- */
-const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
-
 const DAY_LABELS: Record<FormValues["preferredDay"], string> = {
   "mon-thu": "Mon to Thu",
   friday: "Friday",
@@ -44,32 +35,14 @@ function serviceLabel(value: string) {
   return SERVICES.find((s) => s.slug === value)?.name ?? value;
 }
 
-function summarize(data: FormValues) {
-  return [
-    `Name: ${data.fullName}`,
-    `Phone: ${data.phone}`,
-    `Email: ${data.email}`,
-    `Current patient: ${data.currentPatient === "yes" ? "Yes" : "No"}`,
-    `Preferred day: ${DAY_LABELS[data.preferredDay]}`,
-    `Preferred time: ${data.preferredTime === "morning" ? "Morning" : "Afternoon"}`,
-    `Service: ${serviceLabel(data.service)}`,
-    `Insurance: ${data.insurance || "Not provided"}`,
-    "",
-    data.message ? `Message:\n${data.message}` : "",
-  ].join("\n");
-}
-
-type SentVia = "service" | "email";
-
 export function AppointmentForm() {
-  const [sentVia, setSentVia] = useState<SentVia | null>(null);
-  const [sendError, setSendError] = useState(false);
+  const [sent, setSent] = useState<FormValues | null>(null);
   const focusSuccess = useCallback((node: HTMLHeadingElement | null) => { node?.focus(); }, []);
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<FormValues>({
     defaultValues: {
       currentPatient: "no",
@@ -79,128 +52,55 @@ export function AppointmentForm() {
     },
   });
 
-  const onSubmit = async (data: FormValues) => {
-    setSendError(false);
-    const subject = `Appointment request: ${data.fullName}`;
-
-    if (FORM_ENDPOINT) {
-      try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: subject,
-            name: data.fullName,
-            phone: data.phone,
-            email: data.email,
-            currentPatient: data.currentPatient,
-            preferredDay: DAY_LABELS[data.preferredDay],
-            preferredTime: data.preferredTime,
-            service: serviceLabel(data.service),
-            insurance: data.insurance,
-            message: data.message,
-          }),
-        });
-        if (!res.ok) throw new Error(`Form service responded ${res.status}`);
-        setSentVia("service");
-      } catch {
-        setSendError(true);
-      }
-      return;
-    }
-
-    window.location.href = `mailto:${PRACTICE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summarize(data))}`;
-    setSentVia("email");
-  };
+  /* Demo: nothing leaves the browser. A live site would post to the office here. */
+  const onSubmit = (data: FormValues) => setSent(data);
 
   const fieldError = (name: keyof FormValues) =>
     errors[name] ? "border-red-400 focus:ring-red-300" : "border-subtle";
 
-  const nextSteps =
-    sentVia === "email"
-      ? [
-          { Icon: Mail, text: "Your email app should have opened with your request filled in. Press send to get it to us." },
-          { Icon: Clock, text: "We reply during office hours, usually within the hour." },
-          { Icon: Phone, text: "We will call or text to confirm a time that works for you." },
-        ]
-      : [
-          { Icon: Clock, text: "We review requests during office hours, usually within the hour." },
-          { Icon: Phone, text: "We will call or text to confirm a time that works for you." },
-          { Icon: Mail, text: "New patients get a secure link to fill out forms before the visit." },
-        ];
-
   return (
     <div className="rounded-2xl border-hair border-subtle bg-offwhite p-6 shadow-card sm:p-8">
-      <AnimatePresence mode="wait">
-        {sentVia ? (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="py-4"
-          >
-            <div className="flex flex-col items-center text-center">
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.15, type: "spring", stiffness: 220, damping: 14 }}
-                className="grid h-16 w-16 place-items-center rounded-full bg-teal text-white"
-              >
-                <Check className="h-8 w-8" strokeWidth={2.5} />
-              </motion.span>
-              <h3 ref={focusSuccess} tabIndex={-1} className="mt-5 text-2xl font-semibold text-charcoal">
-                {sentVia === "email" ? "Almost done" : "Request received"}
-              </h3>
-              <p className="mt-2 max-w-sm text-warmgray">
-                {sentVia === "email"
-                  ? "Send the email that just opened and your request will reach our front desk."
-                  : "Thanks. Our front desk has your request."}
-              </p>
-            </div>
-
-            <div className="mt-7 space-y-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-warmgray">
-                What happens next
-              </p>
-              {nextSteps.map(({ Icon, text }) => (
-                <div key={text} className="flex items-start gap-3 rounded-lg border-hair border-subtle bg-white p-4">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-md bg-teal/10 text-teal">
-                    <Icon className="h-4 w-4" strokeWidth={1.8} />
-                  </span>
-                  <p className="text-sm leading-relaxed text-warmgray">{text}</p>
+        {sent ? (
+          <div className="py-4">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-teal-field text-white">
+              <Check className="h-7 w-7" strokeWidth={3} aria-hidden="true" />
+            </span>
+            <h2 ref={focusSuccess} tabIndex={-1} className="mt-5 text-4xl font-extrabold">
+              Demo request complete
+            </h2>
+            <p className="mt-3 max-w-[46ch] text-lg">
+              Nothing was sent or saved, because Brightside is not a real office. On a live site the front desk would get
+              this right away:
+            </p>
+            <dl className="mt-6 border-t-2 border-navy">
+              {[
+                ["Name", sent.fullName],
+                ["Reason", serviceLabel(sent.service)],
+                ["When", `${DAY_LABELS[sent.preferredDay]}, ${sent.preferredTime}`],
+                ["Call back at", sent.phone],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-6 border-b border-navy/15 py-3">
+                  <dt>{k}</dt>
+                  <dd className="text-right font-semibold text-navy [overflow-wrap:anywhere]">{v}</dd>
                 </div>
               ))}
-            </div>
-
-            <p className="mt-6 text-center text-sm text-warmgray">
-              {sentVia === "email" ? "Email app didn't open? " : "Need us sooner? "}
-              Call{" "}
-              <a href={PRACTICE.phoneHref} className="font-medium text-teal-dark hover:underline">
-                {PRACTICE.phone}
-              </a>
-            </p>
-
-            <div className="mt-7 text-center">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  reset();
-                  setSentVia(null);
-                }}
-              >
-                Send another request
-              </Button>
-            </div>
-          </motion.div>
+            </dl>
+            <Button
+              variant="outline"
+              className="mt-7"
+              onClick={() => {
+                reset();
+                setSent(null);
+              }}
+            >
+              Start over
+            </Button>
+          </div>
         ) : (
-          <motion.form
+          <form
             key="form"
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
             className="space-y-5"
           >
             <div>
@@ -208,8 +108,8 @@ export function AppointmentForm() {
                 Request an appointment
               </h2>
               <p className="mt-1 text-sm text-warmgray">
-                Tell us when works and we will call to confirm a time. For a
-                dental emergency, call{" "}
+                This is a demo form, so nothing you type is sent. For a dental
+                emergency a real office would want you to call{" "}
                 <a href={PRACTICE.phoneHref} className="font-medium text-teal-dark hover:underline">
                   {PRACTICE.phone}
                 </a>
@@ -238,7 +138,7 @@ export function AppointmentForm() {
                 <input
                   type="tel"
                   autoComplete="tel"
-                  placeholder="(209) 555-0000"
+                  placeholder="(916) 555-0100"
                   className={cn(inputBase, fieldError("phone"))}
                   {...register("phone", {
                     required: "Please enter a phone number",
@@ -333,7 +233,7 @@ export function AppointmentForm() {
             <Field label="Insurance Provider">
               <input
                 type="text"
-                placeholder="e.g. Delta Dental (or leave blank)"
+                placeholder="Plan name, or leave blank"
                 className={cn(inputBase, "border-subtle")}
                 {...register("insurance")}
               />
@@ -374,27 +274,15 @@ export function AppointmentForm() {
               )}
             </div>
 
-            {sendError && (
-              <p role="alert" className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
-                Your request did not go through. Please try again, or call us at{" "}
-                <a href={PRACTICE.phoneHref} className="font-semibold underline">
-                  {PRACTICE.phone}
-                </a>
-                .
-              </p>
-            )}
-
             <Button
               type="submit"
               size="lg"
               className="w-full"
-              disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending…" : "Send Request"}
+              Send request
             </Button>
-          </motion.form>
+          </form>
         )}
-      </AnimatePresence>
     </div>
   );
 }

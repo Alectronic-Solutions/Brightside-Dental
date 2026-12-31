@@ -5,13 +5,15 @@
 :root {
   --color-teal: #2d9e8f;
   --color-teal-dark: #1e7268;
-  --color-teal-light: #e8f7f5;
+  --color-teal-light: #e3f4f0;
+  --color-field: #137a6e;
+  --color-sun: #ffc93c;
   --color-navy: #0e1f3d;
   --color-navy-mid: #162c52;
   --color-charcoal: #1c2b3a;
   --color-white: #ffffff;
   --color-off-white: #f8f9fa;
-  --color-warm-gray: #6b7280;
+  --color-warm-gray: #56616f;
   --color-body: #374151;
   --color-border: rgba(0, 0, 0, 0.08);
   --color-border-dark: rgba(255, 255, 255, 0.1);
@@ -23,8 +25,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    /* Fixed header is 68px, plus the 32px "accepting patients" strip from lg up. */
-    scroll-padding-top: 84px;
+    scroll-padding-top: 92px;
     /* clip, not hidden: hidden turns <body> into a scroll container and breaks position: sticky */
     overflow-x: clip;
     /* Better tap highlight on mobile */
@@ -33,16 +34,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  @media (min-width: 1024px) {
-    html {
-      scroll-padding-top: 116px;
-    }
-  }
 
   body {
     color: var(--color-body);
     background-color: var(--color-white);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-body), system-ui, sans-serif;
     font-weight: 400;
     line-height: 1.7;
     overflow-x: clip;
@@ -52,16 +48,12 @@
   h2,
   h3,
   h4 {
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    color: var(--color-charcoal);
-    /* Prevent orphan words in headings on small screens */
-    text-wrap: balance;
-  }
-
-  h1 {
+    font-family: var(--font-display), system-ui, sans-serif;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--color-navy);
+    text-wrap: balance;
   }
 
   p {
@@ -75,9 +67,8 @@
 
   /* Visible focus ring for all interactive elements */
   :focus-visible {
-    outline: 2px solid var(--color-teal);
-    outline-offset: 2px;
-    border-radius: 3px;
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -95,13 +86,6 @@
     @apply py-16 sm:py-24 md:py-32;
   }
 
-  /* uppercase small caption helper */
-  .caption {
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-  }
 }
 
 /* Skip-to-content link: first focusable element in <body> */
@@ -130,82 +114,15 @@
   scrollbar-width: none;
 }
 
-/* Premium page scrollbar */
-html::-webkit-scrollbar {
-  width: 5px;
-}
-html::-webkit-scrollbar-track {
-  background: transparent;
-}
-html::-webkit-scrollbar-thumb {
-  background: rgba(45, 158, 143, 0.35);
-  border-radius: 99px;
-}
-html::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 158, 143, 0.6);
-}
-html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(45, 158, 143, 0.35) transparent;
-}
-
-/* Nav link slide-in underline */
-.nav-link-hover {
-  position: relative;
-}
-.nav-link-hover::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background-color: var(--color-teal);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.22s ease;
-}
-.nav-link-hover:hover::after {
-  transform: scaleX(1);
-}
-
-/* Diagonal stripe pattern for Why Brightside section */
-.diagonal-stripe {
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-4 44 L44 -4M-4 24 L24 -4M16 44 L44 16' stroke='%232D9E8F' stroke-width='1' fill='none' /%3E%3C/svg%3E");
-  background-size: 28px 28px;
-}
-
-/* Grain/noise texture for hero */
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-2%, -1%); }
-  20% { transform: translate(1%, 2%); }
-  30% { transform: translate(-1%, 1%); }
-  40% { transform: translate(2%, -1%); }
-  50% { transform: translate(-1%, 2%); }
-  60% { transform: translate(1%, -2%); }
-  70% { transform: translate(-2%, 1%); }
-  80% { transform: translate(2%, 2%); }
-  90% { transform: translate(-1%, -2%); }
-}
-
-.hero-grain::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-  animation: grain 8s steps(10) infinite;
-  pointer-events: none;
+/* Focus ring flips to yellow on teal and navy */
+.on-dark :focus-visible {
+  outline-color: var(--color-sun);
 }
 
 /* Keep focused controls clear of the fixed header and service booking bar. */
 :focus { scroll-margin-block: 110px 100px; }
 @media (max-width: 767px) {
   input, select, textarea { font-size: 16px; }
-  .hero-grain::before { animation: none; }
 }
 body:has(.service-booking-bar) footer {
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
@@ -225,3 +142,17 @@ body:has(.service-booking-bar) footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* Full-screen phone menu (native <dialog>) */
+dialog.menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html:has(dialog.menu[open]) { overflow: hidden; }

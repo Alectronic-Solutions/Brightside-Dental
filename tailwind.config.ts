@@ -10,24 +10,28 @@ const config: Config = {
     extend: {
       colors: {
         teal: {
-          DEFAULT: "#2D9E8F",
+          DEFAULT: "#137A6E",
           dark: "#1E7268",
-          light: "#E8F7F5",
+          light: "#E3F4F0",
+          field: "#137A6E",
         },
+        sun: { DEFAULT: "#FFC93C", dark: "#FFB400" },
+        body: "#374151",
         navy: {
           DEFAULT: "#0E1F3D",
           mid: "#162C52",
         },
         charcoal: "#1C2B3A",
         offwhite: "#F8F9FA",
-        warmgray: "#6B7280",
+        warmgray: "#56616F",
       },
       borderColor: {
         subtle: "rgba(0,0,0,0.08)",
         "subtle-dark": "rgba(255,255,255,0.10)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       borderWidth: {
         hair: "0.5px",
@@ -46,18 +50,9 @@ const config: Config = {
         stat: ["2.5rem", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(14,31,61,0.04), 0 8px 24px rgba(14,31,61,0.06)",
-        "card-hover": "0 4px 8px rgba(14,31,61,0.06), 0 16px 40px rgba(14,31,61,0.10)",
+        card: "none",
+        "card-hover": "0 0 0 2px #137A6E",
         nav: "0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(14,31,61,0.06)",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
       },
     },
   },

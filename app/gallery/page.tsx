@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { Block } from "@/components/ui/Block";
 import { BeforeAfter } from "@/components/ui/BeforeAfter";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { SERVICES } from "@/lib/constants";
@@ -22,16 +21,14 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        label="Gallery"
         title="A closer look at Brightside Dental"
         subtitle="Photos of our office and team, plus before-and-after examples for each service."
-        bgImage={IMAGES.office.consultation.src}
+        image={IMAGES.office.treatmentRoom}
       />
 
       <section className="bg-white section-y">
         <div className="container-page">
-          <AnimatedSection className="mx-auto max-w-2xl text-center">
-            <SectionLabel className="justify-center">Around the Practice</SectionLabel>
+          <Block className="mx-auto max-w-2xl text-center">
             <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
               A closer look at the space and the people in it
             </h2>
@@ -39,7 +36,7 @@ export default function GalleryPage() {
               Filter by office or team to see where you&apos;ll be and who
               you&apos;ll be seeing during your visit.
             </p>
-          </AnimatedSection>
+          </Block>
 
           <div className="mt-10">
             <GalleryGrid />
@@ -49,22 +46,21 @@ export default function GalleryPage() {
 
       <section className="bg-offwhite section-y">
         <div className="container-page">
-          <AnimatedSection className="mx-auto max-w-2xl text-center">
-            <SectionLabel className="justify-center">Smile Transformations</SectionLabel>
+          <Block className="mx-auto max-w-2xl text-center">
             <h2 className="text-balance text-3xl text-charcoal sm:text-4xl">
               Drag to see the difference
             </h2>
             <p className="mt-4 text-lg text-warmgray">
               Representative results for each of our services.
             </p>
-          </AnimatedSection>
+          </Block>
 
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 [&>*]:min-w-0">
             {SERVICES.map((service, i) => {
               const content = getServiceContent(service.slug);
               if (!content || !IMAGES.beforeAfter[service.slug]) return null;
               return (
-                <AnimatedSection key={service.slug} delay={i * 0.06}>
+                <Block key={service.slug}>
                   <BeforeAfter
                     beforeLabel={content.beforeLabel}
                     afterLabel={content.afterLabel}
@@ -89,7 +85,7 @@ export default function GalleryPage() {
                       />
                     </Link>
                   </div>
-                </AnimatedSection>
+                </Block>
               );
             })}
           </div>

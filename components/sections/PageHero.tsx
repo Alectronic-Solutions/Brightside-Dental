@@ -1,134 +1,37 @@
-"use client";
-
+/* eslint-disable @next/next/no-img-element -- srcset is hand-set so phones get the small file */
 import type { ReactNode } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-type PageHeroVariant = "default" | "centered" | "contact";
 
 interface PageHeroProps {
-  label?: string;
   title: ReactNode;
   subtitle?: string;
   children?: ReactNode;
-  variant?: PageHeroVariant;
-  /** Optional photo URL used as a faint, decorative background texture */
-  bgImage?: string;
+  /** Photo shown beside the title, never behind it */
+  image?: { src: string; alt: string; thumb?: string; card?: string };
 }
 
-const GLOW: Record<PageHeroVariant, string> = {
-  default:
-    "radial-gradient(60% 65% at 50% 35%, rgba(45,158,143,0.16), rgba(14,31,61,0) 72%)",
-  centered:
-    "radial-gradient(60% 70% at 50% 50%, rgba(45,158,143,0.18), rgba(14,31,61,0) 75%)",
-  contact:
-    "radial-gradient(60% 70% at 50% 80%, rgba(45,158,143,0.2), rgba(14,31,61,0) 72%)",
-};
-
-const GRID: Record<PageHeroVariant, string> = {
-  default:
-    "linear-gradient(rgba(255,255,255,0.7) 0.5px, transparent 0.5px), linear-gradient(90deg, rgba(255,255,255,0.7) 0.5px, transparent 0.5px)",
-  centered:
-    "radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px)",
-  contact:
-    "linear-gradient(rgba(255,255,255,0.7) 0.5px, transparent 0.5px), linear-gradient(90deg, rgba(255,255,255,0.7) 0.5px, transparent 0.5px)",
-};
-
-const GRID_SIZE: Record<PageHeroVariant, string> = {
-  default: "48px 48px",
-  centered: "24px 24px",
-  contact: "48px 48px",
-};
-
-export function PageHero({
-  label,
-  title,
-  subtitle,
-  children,
-  bgImage,
-  variant = "default",
-}: PageHeroProps) {
-  const isCentered = variant === "centered";
-
+export function PageHero({ title, subtitle, children, image }: PageHeroProps) {
+  const small = image?.thumb ?? image?.card;
   return (
-    <section
-      className="relative overflow-hidden bg-navy"
-      style={
-        isCentered
-          ? { clipPath: "polygon(0 0, 100% 0, 100% 88%, 0 100%)" }
-          : undefined
-      }
-    >
-      {/* Optional background photo at low opacity */}
-      {bgImage && (
-        <div aria-hidden className="absolute inset-0">
-          <Image
-            src={bgImage}
-            alt=""
-            fill
-            priority
-            quality={80}
-            className="object-cover object-center opacity-[0.14]"
-            sizes="100vw"
+    <section className={`on-dark bg-teal-field text-white ${image ? "md:grid md:grid-cols-[1.15fr_1fr]" : ""}`}>
+      <div className="flex flex-col justify-center px-5 pb-12 pt-10 sm:px-8 md:min-h-[460px] md:py-20 md:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-12">
+        <h1 className="max-w-[14ch] text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-white">
+          {title}
+        </h1>
+        {subtitle && <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">{subtitle}</p>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </div>
+      {image && (
+        <div className="relative h-56 md:h-auto">
+          <img
+            src={image.src}
+            srcSet={small && `${small} 800w, ${image.src} 1600w`}
+            sizes="(min-width: 768px) 46vw, 100vw"
+            alt={image.alt}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       )}
-
-      {/* Radial teal glow: position varies by variant */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: GLOW[variant] }}
-      />
-
-      {/* Grid / dot texture */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage: GRID[variant],
-          backgroundSize: GRID_SIZE[variant],
-        }}
-      />
-
-      {/* Bottom fade to page bg: skip on centered (clip-path handles the cut) */}
-      {variant !== "centered" && (
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-offwhite/20 to-transparent"
-        />
-      )}
-
-      <div
-        className={`container-page relative pb-14 pt-28 sm:pt-32 md:pb-20 md:pt-40 ${
-          isCentered ? "pb-20 md:pb-28" : ""
-        }`}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          {label && (
-            <SectionLabel tone="light" className="justify-center">
-              {label}
-            </SectionLabel>
-          )}
-          <h1 className="mt-3 text-balance text-display-sm font-bold text-white">{title}</h1>
-          {subtitle && (
-            <p className="mx-auto mt-4 max-w-2xl text-[0.97rem] leading-[1.75] text-white/65 sm:mt-5 sm:text-[1.05rem]">
-              {subtitle}
-            </p>
-          )}
-          {children && (
-            <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8">{children}</div>
-          )}
-        </motion.div>
-      </div>
     </section>
   );
 }

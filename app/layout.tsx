@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,12 +9,8 @@ import DemoNotice from "./DemoNotice";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Gabarito({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,15 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Brightside Dental",
   },
   description:
-    "Brightside Dental in Sacramento, CA offers general, cosmetic, and emergency dental care. Accepting new patients. Book online today.",
-  keywords: [
-    "dentist Sacramento CA",
-    "dental practice Sacramento",
-    "Invisalign Sacramento",
-    "emergency dentist Sacramento County",
-    "cosmetic dentist Sacramento",
-    "dental implants Sacramento CA",
-  ],
+    "Demo site for a fictional Sacramento dentist. See your tooth on screen and know the price before any work starts.",
   authors: [{ name: PRACTICE.name }],
   icons: {
     icon: [
@@ -48,7 +36,7 @@ export const metadata: Metadata = {
     siteName: PRACTICE.name,
     title: "Brightside Dental | Sacramento, CA",
     description:
-      "General, cosmetic, and emergency dental care in Sacramento, CA. Accepting new patients. Same-week appointments available.",
+      "See your tooth on screen and know the price before any work starts. A fictional practice and demo site by Alectronic Solutions.",
     images: [
       {
         url: IMAGES.ogImage.src,
@@ -62,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Brightside Dental | Sacramento, CA",
     description:
-      "General, cosmetic, and emergency dental care in Sacramento, CA. Accepting new patients.",
+      "A fictional practice and demo site by Alectronic Solutions.",
     images: [IMAGES.ogImage.src],
   },
   // Fictional business: keep it out of search (see DemoNotice).
@@ -77,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2D9E8F",
+  themeColor: "#137A6E",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,13 +76,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <DemoNotice />
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
-        <DemoNotice />
       </body>
     </html>
   );

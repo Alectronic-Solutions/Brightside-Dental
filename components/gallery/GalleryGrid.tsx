@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { Block } from "@/components/ui/Block";
 import { cn } from "@/lib/cn";
 import { IMAGES } from "@/lib/images";
 
@@ -55,7 +55,7 @@ export function GalleryGrid() {
       </div>
 
       {active === "office" ? (
-        <AnimatedSection
+        <Block
           key="office"
           className="mt-8 columns-2 gap-4 md:columns-4 [&>*]:mb-4"
         >
@@ -78,9 +78,9 @@ export function GalleryGrid() {
               </div>
             </div>
           ))}
-        </AnimatedSection>
+        </Block>
       ) : (
-        <AnimatedSection key="team" className="mt-8 grid gap-6 sm:grid-cols-3">
+        <Block key="team" className="mt-8 grid gap-6 sm:grid-cols-3">
           {TEAM_PHOTOS.map((member) => (
             <div
               key={member.label}
@@ -100,7 +100,7 @@ export function GalleryGrid() {
               </div>
             </div>
           ))}
-        </AnimatedSection>
+        </Block>
       )}
     </div>
   );

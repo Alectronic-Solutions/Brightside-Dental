@@ -27,6 +27,8 @@ export function FaqJumpNav({ groups }: FaqJumpNavProps) {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
+        // Back above the first group (at the top of the page): reset to it.
+        else if (sections[0] && sections[0].getBoundingClientRect().top > 0) setActive(sections[0].id);
       },
       { rootMargin: "-30% 0px -60% 0px" },
     );
@@ -44,7 +46,7 @@ export function FaqJumpNav({ groups }: FaqJumpNavProps) {
   }, [active]);
 
   return (
-    <div className="sticky top-[68px] z-30 border-b-hair border-subtle bg-white/95 backdrop-blur-sm lg:top-[100px]">
+    <div className="sticky top-[72px] z-30 border-b-hair border-subtle bg-white/95 backdrop-blur-sm">
       <nav aria-label="FAQ categories" className="container-page relative">
         <div
           ref={listRef}

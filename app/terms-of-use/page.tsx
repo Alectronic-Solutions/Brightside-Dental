@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { FileText } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { PRACTICE } from "@/lib/constants";
-import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -193,10 +192,8 @@ export default function TermsOfUsePage() {
   return (
     <>
       <PageHero
-        label="Legal"
         title="Terms of Use"
         subtitle={`Effective ${LAST_UPDATED}. By using our website you agree to these Terms. Please read them carefully before proceeding.`}
-        bgImage={IMAGES.office.reception.src}
       />
 
       <div className="bg-white">
@@ -208,7 +205,7 @@ export default function TermsOfUsePage() {
                 className="grid gap-4 border-b border-subtle py-10 sm:gap-6 md:grid-cols-[4rem_1fr]"
               >
                 <div>
-                  <span className="font-mono text-xl font-bold text-teal/30 sm:text-2xl">
+                  <span className="font-display text-xl font-bold text-teal-dark sm:text-2xl">
                     {number}
                   </span>
                 </div>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Accessibility, CheckCircle2, Mail, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { PRACTICE } from "@/lib/constants";
-import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement",
@@ -52,10 +51,8 @@ export default function AccessibilityPage() {
   return (
     <>
       <PageHero
-        label="Accessibility"
         title="Accessibility Statement"
         subtitle={`Effective ${LAST_UPDATED}. We want our website and our office to work for every patient, including people who use assistive technology.`}
-        bgImage={IMAGES.office.waiting.src}
       />
 
       <div className="bg-white">
@@ -63,7 +60,7 @@ export default function AccessibilityPage() {
           {/* Our Standard */}
           <div className="grid gap-4 border-b border-subtle py-10 sm:gap-6 md:grid-cols-[4rem_1fr]">
             <div>
-              <span className="font-mono text-xl font-bold text-teal/30 sm:text-2xl">01</span>
+              <span className="font-display text-xl font-bold text-teal-dark sm:text-2xl">01</span>
             </div>
             <div>
               <h2 className="mb-4 text-lg font-semibold text-navy sm:text-xl">
@@ -85,7 +82,7 @@ export default function AccessibilityPage() {
           {/* Website features */}
           <div className="grid gap-4 border-b border-subtle py-10 sm:gap-6 md:grid-cols-[4rem_1fr]">
             <div>
-              <span className="font-mono text-xl font-bold text-teal/30 sm:text-2xl">02</span>
+              <span className="font-display text-xl font-bold text-teal-dark sm:text-2xl">02</span>
             </div>
             <div>
               <h2 className="mb-6 text-lg font-semibold text-navy sm:text-xl">
@@ -114,7 +111,7 @@ export default function AccessibilityPage() {
           {/* Physical office */}
           <div className="grid gap-4 border-b border-subtle py-10 sm:gap-6 md:grid-cols-[4rem_1fr]">
             <div>
-              <span className="font-mono text-xl font-bold text-teal/30 sm:text-2xl">03</span>
+              <span className="font-display text-xl font-bold text-teal-dark sm:text-2xl">03</span>
             </div>
             <div>
               <h2 className="mb-4 text-lg font-semibold text-navy sm:text-xl">
@@ -141,7 +138,7 @@ export default function AccessibilityPage() {
           {/* Known limitations */}
           <div className="grid gap-4 border-b border-subtle py-10 sm:gap-6 md:grid-cols-[4rem_1fr]">
             <div>
-              <span className="font-mono text-xl font-bold text-teal/30 sm:text-2xl">04</span>
+              <span className="font-display text-xl font-bold text-teal-dark sm:text-2xl">04</span>
             </div>
             <div>
               <h2 className="mb-4 text-lg font-semibold text-navy sm:text-xl">
@@ -151,8 +148,7 @@ export default function AccessibilityPage() {
                 While we work hard to keep our website accessible, some
                 third-party content or embedded tools, such as maps or
                 scheduling widgets provided by external vendors, may not fully
-                meet WCAG 2.1 AA standards. We are actively working with those
-                vendors to improve compliance. If you encounter a barrier,
+                meet WCAG 2.1 AA standards. If you encounter a barrier,
                 please let us know.
               </p>
             </div>

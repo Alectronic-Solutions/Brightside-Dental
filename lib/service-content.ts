@@ -42,7 +42,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         title: "Same-day care when possible",
         detail:
-          "With CEREC, many crowns and fillings are finished in a single visit, so you skip the temporary crown and the second appointment.",
+          "With same-day milling, many crowns and fillings are finished in a single visit, so you skip the temporary crown and the second appointment.",
       },
     ],
     forYou: [
@@ -121,7 +121,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         q: "Can I finance a smile makeover?",
-        a: "Yes. Larger cosmetic cases qualify for CareCredit's 0% promotional financing and our in-house payment plans. We will give you the full written cost and monthly options up front.",
+        a: "Yes. Larger cosmetic cases qualify for a healthcare credit line with 0% promotional financing and our in-house payment plans. We will give you the full written cost and monthly options up front.",
       },
     ],
   },
@@ -181,7 +181,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   invisalign: {
     slug: "invisalign",
     intro:
-      "Invisalign straightens teeth with a series of clear, custom aligners. You take them out to eat and brush, and most people will not notice you are wearing them.",
+      "Clear aligners straighten teeth with a series of custom trays. You take them out to eat and brush, and most people will not notice you are wearing them.",
     steps: [
       {
         title: "Digital scan",
@@ -214,12 +214,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     afterLabel: "After: straightened, aligned smile",
     faqs: [
       {
-        q: "How long does Invisalign take?",
+        q: "How long do clear aligners take?",
         a: "Most cases take 6 to 18 months depending on how much movement is needed. Minor corrections can finish in as little as a few months. We will give you a realistic timeline after your scan.",
       },
       {
-        q: "Is Invisalign more expensive than braces?",
-        a: "It is often comparable. As an Invisalign Preferred Provider, our pricing is competitive, and many dental insurance plans contribute the same orthodontic benefit they would for braces. Financing is available either way.",
+        q: "Are aligners more expensive than braces?",
+        a: "It is often comparable. Many dental insurance plans contribute the same orthodontic benefit they would for braces. Financing is available either way.",
       },
       {
         q: "Will it affect my speech?",
@@ -280,7 +280,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         q: "What if I do not have insurance?",
-        a: "We offer CareCredit and in-house payment plans, and we will always give you the cost up front so you can make a decision without pressure.",
+        a: "We offer a healthcare credit line and in-house payment plans, and we will always give you the cost up front so you can make a decision without pressure.",
       },
     ],
   },

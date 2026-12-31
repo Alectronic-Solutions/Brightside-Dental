@@ -1,65 +1,79 @@
 async page => {
   const base = 'http://localhost:3100/Brightside-Dental';
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  const routes = ['', '/about', '/services', '/services/general-dentistry', '/services/cosmetic-dentistry', '/services/dental-implants', '/services/invisalign', '/services/emergency-dentistry', '/new-patients', '/contact', '/gallery', '/reviews', '/faq', '/privacy-policy', '/terms-of-use', '/accessibility', '/sitemap-page'];
   const failures = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const check = (name, ok) => { if (!ok) failures.push(name); };
+  const routes = ['', '/about', '/services', '/services/general-dentistry', '/services/cosmetic-dentistry', '/services/dental-implants', '/services/invisalign', '/services/emergency-dentistry', '/new-patients', '/contact', '/gallery', '/reviews', '/faq', '/privacy-policy', '/terms-of-use', '/accessibility', '/sitemap-page'];
+
   for (const width of [320, 390, 768, 1024, 1280]) {
-    await page.setViewportSize({width, height:844});
+    await page.setViewportSize({ width, height: 844 });
     for (const route of routes) {
-      const response = await page.goto(base + route);
+      const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
       const state = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > innerWidth,
         main: document.querySelectorAll('main').length,
         h1: document.querySelectorAll('h1').length,
+        noindex: /noindex/.test(document.querySelector('meta[name="robots"]')?.content ?? ''),
       }));
-      if (response.status() !== 200 || state.overflow || state.main !== 1 || state.h1 !== 1) failures.push({width,route,status:response.status(),...state});
+      check(`${width}${route || '/'} ${JSON.stringify(state)}`, response.status() === 200 && !state.overflow && state.main === 1 && state.h1 === 1 && state.noindex);
     }
   }
-  await page.setViewportSize({width:390,height:844});
+
+  // Phone menu: opens, closes on Escape, hands focus back.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '/contact');
-  await page.getByRole('button', {name:'Open menu',exact:true}).click();
-  await page.getByRole('dialog', {name:'Navigation menu'}).waitFor();
-  await page.getByRole('dialog', {name:'Navigation menu'}).getByRole('button', {name:'Close menu',exact:true}).focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('dialog').waitFor({state:'hidden'});
-  const focusRestored = await page.getByRole('button', {name:'Open menu',exact:true}).evaluate(el => el === document.activeElement);
-  await page.getByRole('button', {name:'Try Appointment Request'}).click();
-  const invalid = await page.locator('[aria-invalid="true"]').count();
-  await page.getByRole('textbox', {name:'Full Name'}).fill('Demo Visitor');
-  await page.getByRole('textbox', {name:'Phone Number'}).fill('2095550100');
-  await page.getByRole('textbox', {name:'Email Address'}).fill('demo@example.com');
-  await page.getByRole('combobox', {name:'Service Needed'}).selectOption('general-checkup');
+  const open = page.getByRole('button', { name: 'Open menu', exact: true });
+  await open.click();
+  const menu = page.getByRole('dialog', { name: 'Navigation menu' });
+  await menu.waitFor();
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  check('menu returns focus', await open.evaluate(el => el === document.activeElement));
+
+  // Appointment form: shows errors, then the "nothing was sent" screen.
+  const posts = [];
+  page.on('request', r => { if (r.method() !== 'GET') posts.push(r.url()); });
+  await page.getByRole('button', { name: 'Send request' }).click();
+  check('form shows 5 errors', await page.locator('[aria-invalid="true"]').count() === 5);
+  await page.getByRole('textbox', { name: 'Full Name' }).fill('Demo Visitor');
+  await page.getByRole('textbox', { name: 'Phone Number' }).fill('9165550100');
+  await page.getByRole('textbox', { name: 'Email Address' }).fill('demo@example.com');
+  await page.getByRole('combobox', { name: 'Service Needed' }).selectOption('general-checkup');
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', {name:'Try Appointment Request'}).click();
-  const success = page.getByRole('heading',{name:'Demo appointment request received'});
-  await success.waitFor();
-  const successFocused = await success.evaluate(el => el === document.activeElement);
+  await page.getByRole('button', { name: 'Send request' }).click();
+  const done = page.getByRole('heading', { name: 'Demo request complete' });
+  await done.waitFor();
+  check('success heading focused', await done.evaluate(el => el === document.activeElement));
+  check('form sent nothing', posts.length === 0);
+
+  // Before and after slider.
   await page.goto(base + '/services/general-dentistry');
-  await page.getByRole('button',{name:'Show after',exact:true}).click();
+  await page.getByRole('button', { name: 'Show after', exact: true }).click();
   const slider = page.getByRole('slider');
-  const after = await slider.getAttribute('aria-valuenow');
+  check('slider shows after', await slider.getAttribute('aria-valuenow') === '0');
   await slider.focus();
   await page.keyboard.press('End');
-  const before = await slider.getAttribute('aria-valuenow');
+  check('slider keyboard', await slider.getAttribute('aria-valuenow') === '100');
+
+  // Gallery filter.
   await page.goto(base + '/gallery');
-  await page.getByRole('button',{name:'Team',exact:true}).click();
-  const team = await page.getByRole('button',{name:'Team',exact:true}).getAttribute('aria-pressed');
-  await page.goto(base);
-  await page.getByRole('button',{name:'Open menu',exact:true}).waitFor();
-  const mobileVideos = await page.locator('video').count();
-  const mobilePlaying = await page.locator('video').first().evaluate(v => new Promise(resolve => {
-    if (!v.paused) return resolve(true);
-    v.addEventListener('playing', () => resolve(true), {once:true});
-    setTimeout(() => resolve(!v.paused), 5000);
-  }));
-  await page.screenshot({path:'.playwright-cli/mobile-home.png'});
-  await page.setViewportSize({width:1280,height:900});
-  await page.reload();
-  await page.getByRole('button',{name:'Pause background video',exact:true}).click();
-  const paused = await page.locator('video').evaluateAll(videos => videos.every(v => v.paused));
-  await page.screenshot({path:'.playwright-cli/desktop-home.png'});
-  const result = {routeChecks:routes.length*5, failures, errors, focusRestored, invalid, successFocused, after, before, team, mobileVideos, mobilePlaying, paused};
-  if (failures.length || errors.length || !focusRestored || invalid !== 5 || !successFocused || after !== '0' || before !== '100' || team !== 'true' || mobileVideos < 1 || !mobilePlaying || !paused) throw new Error(JSON.stringify(result));
-  return result;
+  const team = page.getByRole('button', { name: 'Team', exact: true });
+  await team.click();
+  check('gallery filter', await team.getAttribute('aria-pressed') === 'true');
+
+  // Home: the tooth story moves with the scroll, and the estimate adds up.
+  await page.goto(base + '/');
+  const story = page.locator('[data-stage]');
+  check('story starts at stage 0', await story.getAttribute('data-stage') === '0');
+  await page.locator('#nerve').evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  await page.waitForFunction(() => document.querySelector('[data-stage]').dataset.stage === '3');
+  const estimate = page.locator('section', { has: page.getByRole('radio') });
+  const before = await estimate.innerText();
+  await estimate.locator('input[type="radio"]:checked').first().focus();
+  await page.keyboard.press('ArrowRight');
+  check('estimate reacts to the keyboard', await estimate.innerText() !== before);
+
+  if (failures.length || errors.length) throw new Error(JSON.stringify({ failures, errors }, null, 1));
+  return { routeChecks: routes.length * 5, failures, errors };
 }

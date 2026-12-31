@@ -12,7 +12,7 @@ export const IMAGES = {
   // which already includes the GitHub Pages sub-path.
   ogImage: {
     src: "/og-image.jpg",
-    alt: "Brightside Dental modern treatment room with natural light",
+    alt: "The words See what we see around a large white tooth on a teal background",
     width: 1200,
     height: 630,
   },

@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
 import { BeforeAfter } from "@/components/ui/BeforeAfter";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { Block } from "@/components/ui/Block";
 import { ServiceIcon3D } from "@/components/ui/ServiceIcon3D";
 import { SERVICES, getService, PRACTICE, SITE_URL } from "@/lib/constants";
 import { getServiceContent } from "@/lib/service-content";
@@ -51,7 +51,7 @@ export default async function ServiceDetailPage({
 
   const related = SERVICES.filter((s) => s.slug !== service.slug);
 
-  const serviceImageMap: Record<string, { src: string; alt: string }> = {
+  const serviceImageMap: Record<string, { src: string; card: string; alt: string }> = {
     "general-dentistry": IMAGES.services.general,
     "cosmetic-dentistry": IMAGES.services.cosmetic,
     "dental-implants": IMAGES.services.implants,
@@ -97,10 +97,9 @@ export default async function ServiceDetailPage({
       />
 
       <PageHero
-        label="Services"
         title={service.name}
         subtitle={service.tagline}
-        bgImage={heroImage.src}
+        image={heroImage}
       >
         <Button href="#what-to-expect" variant="ghost">
           Explore this service
@@ -127,7 +126,7 @@ export default async function ServiceDetailPage({
           {/* Sticky sidebar: desktop only */}
           <aside className="hidden lg:block lg:sticky lg:top-24 lg:h-fit">
             <div className="rounded-2xl border-hair border-subtle bg-white p-6 shadow-card">
-              <p className="caption text-teal-dark">On this page</p>
+              <p className="font-semibold text-navy">On this page</p>
               <nav className="mt-4 space-y-1" aria-label="Page sections">
                 {SECTIONS.map((s) => (
                   <a
@@ -146,15 +145,15 @@ export default async function ServiceDetailPage({
                 </Button>
               </div>
 
-              <dl className="mt-6 space-y-4 border-t-hair border-subtle pt-6 text-sm">
+              <div className="mt-6 space-y-4 border-t-hair border-subtle pt-6 text-sm">
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                   <div>
-                    <dt className="font-medium text-charcoal">Office hours</dt>
+                    <p className="font-medium text-charcoal">Office hours</p>
                     {Object.entries(PRACTICE.hours).map(([d, t]) => (
-                      <dd key={d} className="text-warmgray">
+                      <p key={d} className="text-warmgray">
                         {d}: {t}
-                      </dd>
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -167,13 +166,13 @@ export default async function ServiceDetailPage({
                     {PRACTICE.phone}
                   </a>
                 </div>
-              </dl>
+              </div>
             </div>
           </aside>
 
           {/* Main content */}
           <div className="min-w-0">
-            <AnimatedSection>
+            <Block>
               <div className="flex items-center gap-3">
                 <ServiceIcon3D
                   name={service.icon}
@@ -186,20 +185,20 @@ export default async function ServiceDetailPage({
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-warmgray">
                 {content.intro}
               </p>
-            </AnimatedSection>
+            </Block>
 
             {/* What to expect */}
             <div id="what-to-expect" className="pt-16">
-              <AnimatedSection>
+              <Block>
                 <h3 className="text-xl font-semibold text-charcoal sm:text-2xl">
                   What to expect
                 </h3>
-              </AnimatedSection>
+              </Block>
               <div className="mt-8 space-y-px overflow-hidden rounded-2xl border-hair border-subtle bg-[rgba(0,0,0,0.06)]">
                 {content.steps.map((step, i) => (
-                  <AnimatedSection
+                  <Block
                     key={step.title}
-                    delay={i * 0.05}
+                   
                     className="flex gap-5 bg-white p-6"
                   >
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-navy text-sm font-semibold text-white">
@@ -213,14 +212,14 @@ export default async function ServiceDetailPage({
                         {step.detail}
                       </p>
                     </div>
-                  </AnimatedSection>
+                  </Block>
                 ))}
               </div>
             </div>
 
             {/* Who it's for */}
             <div id="who-its-for" className="pt-16">
-              <AnimatedSection>
+              <Block>
                 <h3 className="text-xl font-semibold text-charcoal sm:text-2xl">
                   Who this is for
                 </h3>
@@ -237,12 +236,12 @@ export default async function ServiceDetailPage({
                     </li>
                   ))}
                 </ul>
-              </AnimatedSection>
+              </Block>
             </div>
 
             {/* Before / after */}
             <div id="before-after" className="pt-16">
-              <AnimatedSection>
+              <Block>
                 <h3 className="text-xl font-semibold text-charcoal sm:text-2xl">
                   Before &amp; after
                 </h3>
@@ -257,24 +256,24 @@ export default async function ServiceDetailPage({
                     photos={IMAGES.beforeAfter[slug]}
                   />
                 </div>
-              </AnimatedSection>
+              </Block>
             </div>
 
             {/* FAQs */}
             <div id="faqs" className="pt-16">
-              <AnimatedSection>
+              <Block>
                 <h3 className="text-xl font-semibold text-charcoal sm:text-2xl">
                   Frequently asked questions
                 </h3>
                 <div className="mt-8">
                   <Accordion items={content.faqs} />
                 </div>
-              </AnimatedSection>
+              </Block>
             </div>
 
             {/* Related */}
             <div id="related" className="pt-16">
-              <AnimatedSection>
+              <Block>
                 <h3 className="text-xl font-semibold text-charcoal sm:text-2xl">
                   Related services
                 </h3>
@@ -301,11 +300,11 @@ export default async function ServiceDetailPage({
                     </Link>
                   ))}
                 </div>
-              </AnimatedSection>
+              </Block>
             </div>
 
             {/* Bottom booking CTA */}
-            <AnimatedSection className="mt-16 overflow-hidden rounded-2xl bg-navy p-8 text-center sm:p-10">
+            <Block className="mt-16 overflow-hidden rounded-2xl bg-navy p-8 text-center sm:p-10">
               <h3 className="text-2xl font-semibold text-white">
                 Ready to get started?
               </h3>
@@ -327,7 +326,7 @@ export default async function ServiceDetailPage({
                   {PRACTICE.phone}
                 </Button>
               </div>
-            </AnimatedSection>
+            </Block>
           </div>
         </div>
       </section>

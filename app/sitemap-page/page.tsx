@@ -21,7 +21,7 @@ const SECTIONS = [
       { href: "/about", label: "About Us", desc: "Meet Dr. Chen and our team." },
       { href: "/services", label: "Services", desc: "All dental services we offer." },
       { href: "/gallery", label: "Gallery", desc: "Photos of our office, our team, and smile transformations." },
-      { href: "/reviews", label: "Reviews", desc: "Real patient reviews, filterable by service." },
+      { href: "/reviews", label: "Reviews", desc: "Samples that show where a real practice's reviews would go." },
       { href: "/faq", label: "FAQ", desc: "Answers to common questions about insurance, cost, and care." },
       { href: "/new-patients", label: "New Patients", desc: "Forms, insurance, and what to expect." },
       { href: "/contact", label: "Contact and Directions", desc: "Hours, location, and how to reach us." },
@@ -52,10 +52,8 @@ export default function SitemapPage() {
   return (
     <>
       <PageHero
-        label="Navigation"
         title="Site Map"
         subtitle="Every page on the Brightside Dental website."
-        bgImage={IMAGES.office.waiting.src}
       />
 
       <div className="bg-white">
