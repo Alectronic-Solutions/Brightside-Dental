@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { PRACTICE, SERVICES } from "@/lib/constants";
 
-// Loaded after the page, so the chat never slows the first screen.
 const DemoChat = dynamic(() => import("./DemoChat").then((m) => m.DemoChat), { ssr: false });
 
 const PAGES = {
@@ -16,6 +16,22 @@ const PAGES = {
 };
 
 export function Chat() {
+  // Fetched once the page has finished loading, so the chat never slows the first screen.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      timer = setTimeout(() => setReady(true), 1000);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
+  if (!ready) return null;
+
   return (
     <DemoChat
       site="brightside-dental"
