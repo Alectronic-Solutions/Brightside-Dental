@@ -23,6 +23,8 @@
   height: var(--view);
   overflow: clip;
 }
+/* Until the script runs, the tooth just scrolls away with the first screen */
+.story:not([data-live]) .stage { position: relative; top: 0; }
 .dim {
   position: absolute;
   inset: 0;
