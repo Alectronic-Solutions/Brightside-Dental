@@ -272,7 +272,7 @@ html:has(dialog.menu[open]) { overflow: hidden; }
   }
 }
 @keyframes focus { from { filter: blur(var(--soft, 8px)); scale: var(--from, 1); translate: 0 var(--up, 1.25rem); } }
-@keyframes lens { from { filter: blur(14px) saturate(0.6); scale: 0.86; } }
+@keyframes lens { from { opacity: var(--seen, 1); filter: blur(14px) saturate(0.6); scale: 0.86; } }
 @keyframes count { from { translate: -4rem 0; rotate: -14deg; } }
 @keyframes grow { from { clip-path: inset(20% 27% round 2.5rem); } to { clip-path: inset(0 0 round 0); } }
 @keyframes settle { from { scale: 1.3; } }
@@ -292,3 +292,47 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   :is(.border-t, .border-b, .border-t-2, .border-b-2, .rows, .rows > *) { border-image: none; }
 }
+
+/* ---------- the opening film ----------
+   Alec asked on 2027-01-01 for video back in the openings, with the scroll scenes below it. */
+.opening { position: relative; overflow: clip; display: flex; align-items: flex-end; min-height: calc(100svh - 72px - var(--sample-bar, 0px)); background: var(--color-navy); color: #fff; }
+.opening-film, .opening-film img, .hero-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening-film img, .hero-film { object-fit: cover; }
+@media (min-width: 768px) and (max-aspect-ratio: 1) { .opening-film img, .hero-film { object-position: 88% 50%; } }
+.hero-film { opacity: 0; transition: opacity 0.6s; }
+.hero-film[data-on] { opacity: 1; }
+.opening-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 20 44 / 0.95), rgb(8 20 44 / 0.86) 42%, rgb(8 20 44 / 0) 72%); }
+/* On phones the face sits above the words, not behind them. */
+@media (max-width: 767px) { .opening-film img, .hero-film { height: 76%; object-position: 50% 100%; } .hero-film { height: calc(76% - 2px); } .opening-film::after { background: linear-gradient(0deg, rgb(8 20 44) 25%, rgb(8 20 44 / 0.84) 48%, rgb(8 20 44 / 0) 74%); } }
+.opening-words { position: relative; padding-block: 2rem 6.25rem; }
+.opening-words h1 { max-width: 9ch; color: #fff; font-size: clamp(3rem, 13.4vw, 4.75rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
+.opening-words p { max-width: 38ch; margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.5; }
+.opening-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.still-button { min-height: 44px; padding: 0 1rem; border-radius: 999px; background: rgb(8 20 44 / 0.82); color: #fff; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.still-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.opening-still { position: absolute; top: 1rem; right: 1.25rem; }
+/* The dark follows the words up, however small the screen is. */
+@media (max-width: 1023px) {
+  .opening-words { isolation: isolate; }
+  .opening-words::before { content: ""; position: absolute; z-index: -1; inset: -5rem -100vw 0; background: linear-gradient(0deg, rgb(8 20 44 / 0.66) calc(100% - 7.5rem), rgb(8 20 44 / 0)); }
+}
+@media (min-width: 768px) {
+  .opening-film::after { background: linear-gradient(90deg, rgb(8 20 44 / 0.92), rgb(8 20 44 / 0.78) 38%, rgb(8 20 44 / 0) 68%); }
+  .opening-words { padding-block: 4rem clamp(3rem, 9vh, 6rem); }
+  .opening-words h1 { font-size: clamp(4rem, 8.2vw, 8rem); }
+  .opening-words p { font-size: 1.25rem; }
+  .opening-still { top: auto; bottom: 1.5rem; left: 50%; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .still-button { display: none; } }
+/* As you leave, the film sinks and the words let go of the screen. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .opening-film { animation: film-out linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    .opening-words { animation: words-out linear both; animation-timeline: scroll(); animation-range: 25svh 85svh; }
+    .opening-words:focus-within { animation: none; }
+    /* Photos below fade up into view. */
+    main figure > .drift, main .grid > .drift:not(.file *) { --seen: 0; }
+  }
+}
+@keyframes film-out { to { transform: translateY(18%) scale(1.08); } }
+@keyframes words-out { to { opacity: 0; transform: translateY(-3rem); } }

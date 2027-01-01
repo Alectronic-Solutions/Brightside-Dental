@@ -2,9 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- srcset is hand-set so phones get the small file */
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { BASE_PATH } from "@/lib/base-path";
-import { PRACTICE } from "@/lib/constants";
 import { STAGES } from "@/lib/stages";
 import s from "./ToothStory.module.css";
 
@@ -95,7 +93,7 @@ export function ToothStory() {
                 <img key={item.id} {...src(`stage-${i}`)} alt="" className={s.inside} data-on={i <= stage || undefined} />
               ))}
             {ready && <img {...src("shell")} alt="" className={s.shell} />}
-            <img {...src("whole")} alt="" className={s.whole} fetchPriority="high" />
+            <img {...src("whole")} alt="" className={s.whole} loading="lazy" />
             <div className={s.light} style={{ "--tooth": `url(${file("whole", 800)})` } as React.CSSProperties} />
             <div className={s.labels} data-on={(open && stage === 0) || undefined}>
               <span className={s.enamel}>Enamel</span>
@@ -107,20 +105,12 @@ export function ToothStory() {
       </div>
 
       <div className={s.hero}>
-        <h1 className={s.title}>
+        <h2 className={s.title}>
           <span>See what </span>
           <span>we see</span>
-        </h1>
+        </h2>
         <div className={s.intro}>
-          <p>Your tooth on the screen, the problem in plain words, and the price before any work starts.</p>
-          <div className={s.actions}>
-            <Button href="/contact" size="lg">
-              Book a visit
-            </Button>
-            <Button href={PRACTICE.smsHref} size="lg" variant="ghost">
-              Text {PRACTICE.phone}
-            </Button>
-          </div>
+          <p>This is one tooth, from healthy to too late. Keep scrolling and it opens up, with what each stage costs to fix.</p>
         </div>
         <a href="#healthy" className={s.peek}>
           Scroll to open it up
@@ -128,11 +118,11 @@ export function ToothStory() {
       </div>
 
       <div className={s.steps}>
-        <h2 className="sr-only">What a tooth problem costs at each stage</h2>
+        <h3 className="sr-only">What a tooth problem costs at each stage</h3>
         {STAGES.map((item, i) => (
           <article key={item.id} id={item.id} data-step data-on={stage === i || undefined} className={s.step}>
             <div>
-              <h3>{item.title}</h3>
+              <h4>{item.title}</h4>
               <p className={s.body}>{item.body}</p>
               <p className={s.price}>{item.price}</p>
               <p className={s.what}>

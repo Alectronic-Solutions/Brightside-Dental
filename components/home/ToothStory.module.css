@@ -110,11 +110,6 @@
 .title span { display: block; }
 .intro { position: relative; z-index: 3; margin-top: 1.25rem; }
 .intro p { max-width: 34ch; font-size: 1.125rem; line-height: 1.5; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-@media (max-width: 479px) {
-  .actions { gap: 0.5rem; }
-  .actions > * { padding-inline: 0.875rem; font-size: 1rem; }
-}
 .peek { display: none; }
 
 /* ---------- stages ---------- */
@@ -126,7 +121,7 @@
 }
 /* Phones: the words park under the tooth, so they never slide across it */
 .step > div { position: sticky; top: calc(var(--bar) + 48.5svh); }
-.step h3 {
+.step h4 {
   color: #fff;
   font-size: clamp(2rem, 8.6vw, 3.75rem);
   font-weight: 800;
