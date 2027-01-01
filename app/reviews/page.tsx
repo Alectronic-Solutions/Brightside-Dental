@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Sample Reviews",
@@ -20,8 +21,9 @@ export default function ReviewsPage() {
   return (
     <>
       <PageHero
-        title="Reviews go here"
-        subtitle="Brightside is a made-up practice, so it has no patients and no reviews. These four are samples that show how a real office's reviews would look."
+        title="Sample reviews"
+        subtitle="Brightside is a made-up practice, so we wrote these four as examples. A real office would show its own patients here."
+        image={IMAGES.office.equipment}
       />
       <section className="bg-white section-y">
         <ul className="container-page">
@@ -38,7 +40,7 @@ export default function ReviewsPage() {
           ))}
         </ul>
       </section>
-      <CTABanner />
+      <CTABanner tooth={false} />
     </>
   );
 }

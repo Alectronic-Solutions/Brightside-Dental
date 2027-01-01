@@ -308,7 +308,7 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 .opening-words h1 { max-width: 9ch; color: #fff; font-size: clamp(3rem, 13.4vw, 4.75rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
 .opening-words p { max-width: 38ch; margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.5; }
 .opening-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-.still-button { min-height: 44px; padding: 0 1rem; border-radius: 999px; background: rgb(8 20 44 / 0.82); color: #fff; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.still-button { min-height: 44px; padding: 0 1rem; border-radius: 0.75rem; background: rgb(8 20 44 / 0.82); color: #fff; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 .still-button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .opening-still { position: absolute; top: 1rem; right: 1.25rem; }
 /* The dark follows the words up, however small the screen is. */
@@ -336,3 +336,29 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 }
 @keyframes film-out { to { transform: translateY(18%) scale(1.08); } }
 @keyframes words-out { to { opacity: 0; transform: translateY(-3rem); } }
+
+/* scroll bar: start (made by scroll-bar/bar.py) */
+:root { --sb-track: #0e1f3d; --sb-thumb: #ffc93c; --sb-over: #ffdb7d; --sb-inner: #137a6e; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--sb-track); }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 64px; border: 4px solid transparent; border-radius: 99px; background: var(--sb-thumb) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:hover { border-width: 3px; background: var(--sb-over) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:active { border-width: 2px; background: var(--sb-over) padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--sb-inner) padding-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has its own two settings. Chrome would let them win over the rules above, so they stay out of its way. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    body * { scrollbar-color: var(--sb-inner) transparent; scrollbar-width: thin; }
+  }
+}
+@keyframes read-line { from { transform: scaleX(0); } }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) {
+    header.sticky::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: #ffc93c; transform-origin: 0 50%; pointer-events: none; animation: read-line linear both; animation-timeline: scroll(root); }
+  }
+}
+/* scroll bar: end */

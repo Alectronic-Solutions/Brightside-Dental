@@ -15,6 +15,8 @@ export interface ServiceContent {
   forYou: string[];
   beforeLabel: string;
   afterLabel: string;
+  /** The yellow block at the foot of the page. An urgent one puts the phone call first. */
+  closing: { heading: string; text: string; urgent?: boolean };
   faqs: ServiceFAQ[];
 }
 
@@ -49,10 +51,11 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       "Families looking for one practice for every age",
       "Anyone who is overdue for a cleaning and a little embarrassed about it",
       "Patients who want exams, fillings, and crowns at the same office",
-      "People who value preventive care over emergency fixes",
+      "People who would rather prevent a problem than fix one",
     ],
     beforeLabel: "Before: tartar buildup and inflamed gums",
     afterLabel: "After: professional cleaning, healthier gums",
+    closing: { heading: "Overdue? So is everyone", text: "Book an exam and cleaning. However long it has been, nobody here will lecture you about it." },
     faqs: [
       {
         q: "How often should I come in for a checkup?",
@@ -85,7 +88,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         title: "Digital smile preview",
         detail:
-          "Using digital mockups, you will see a preview of your new smile before any work begins, so there are no surprises on reveal day.",
+          "Using digital mockups, you will see a preview of your new smile before any work begins, so you can ask for changes while it is still a drawing.",
       },
       {
         title: "Treatment",
@@ -93,9 +96,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "Depending on your goals, that could be whitening, bonding, veneers, or a combination. We choose the least invasive option that gets the result and match the color to your natural teeth.",
       },
       {
-        title: "Reveal and refine",
+        title: "Check it in daylight",
         detail:
-          "We place and polish, then check the result in natural light and adjust until it feels right. It is not finished until you are happy with it.",
+          "We place and polish, then look at the result together in natural light and adjust it until you are happy.",
       },
     ],
     forYou: [
@@ -106,6 +109,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     beforeLabel: "Before: worn, chipped, and stained front teeth",
     afterLabel: "After: porcelain veneers",
+    closing: { heading: "Tell us what bothers you", text: "Book a consultation. You see a preview of your own teeth before any work starts." },
     faqs: [
       {
         q: "Will veneers look fake?",
@@ -120,7 +124,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         a: "We always start with the most conservative option. Whitening and bonding are non-invasive; veneers require minimal enamel reduction. We will never remove more tooth structure than the result needs.",
       },
       {
-        q: "Can I finance a smile makeover?",
+        q: "Can I pay for cosmetic work over time?",
         a: "Yes. Larger cosmetic cases qualify for a healthcare credit line with 0% promotional financing and our in-house payment plans. We will give you the full written cost and monthly options up front.",
       },
     ],
@@ -148,7 +152,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         title: "Final crown",
         detail:
-          "We attach a custom crown color-matched to your other teeth. It matches your other teeth, and you brush and floss it the same way.",
+          "We attach a custom crown matched to the color of your other teeth. You brush and floss it the same way you do the rest.",
       },
     ],
     forYou: [
@@ -159,6 +163,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     beforeLabel: "Before: missing upper teeth",
     afterLabel: "After: implant-supported restoration",
+    closing: { heading: "Start with the scan", text: "One scan tells us whether an implant will work. You leave with a written price and take it from there." },
     faqs: [
       {
         q: "How long do dental implants last?",
@@ -170,7 +175,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         q: "Am I a candidate if I have lost bone?",
-        a: "Often, yes. Bone grafting can rebuild a foundation strong enough to support an implant. Our 3D scan tells us exactly what is possible, and we will be honest if another option suits you better.",
+        a: "Often, yes. Bone grafting can rebuild a foundation strong enough to support an implant. Our 3D scan tells us what is possible, and if a bridge would suit you better, we will say so.",
       },
       {
         q: "How much do implants cost?",
@@ -189,9 +194,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "A quick, gag-free digital scan replaces messy impressions and creates a precise 3D model of your teeth in minutes.",
       },
       {
-        title: "See your future smile",
+        title: "Watch the preview",
         detail:
-          "Before you commit, we show you a simulation of how your teeth will move and what your final smile will look like.",
+          "Before you commit, we show you a simulation of how your teeth will move and where they will end up.",
       },
       {
         title: "Wear your aligners",
@@ -212,6 +217,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     beforeLabel: "Before: crowded, overlapping teeth",
     afterLabel: "After: straightened, aligned smile",
+    closing: { heading: "See them straight first", text: "Book a scan and watch your teeth move on screen before you commit to a single tray." },
     faqs: [
       {
         q: "How long do clear aligners take?",
@@ -258,13 +264,14 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
     ],
     forYou: [
-      "Anyone in pain who cannot wait for a routine slot",
+      "Pain that will not wait for a routine slot",
       "Knocked-out, cracked, or chipped teeth",
       "Lost fillings, crowns, or broken dentures",
       "Swelling, abscesses, or a tooth that is keeping you up at night",
     ],
     beforeLabel: "Before: fractured front tooth",
     afterLabel: "After: tooth rebuilt with bonded composite",
+    closing: { heading: "In pain right now?", text: "Call the office. We hold time open every weekday, and most people are seen the day they call.", urgent: true },
     faqs: [
       {
         q: "What counts as a dental emergency?",

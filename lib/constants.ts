@@ -35,14 +35,14 @@ export const SERVICES: Service[] = [
     name: "General Dentistry",
     tagline: "Checkups, cleanings, and fillings for every age",
     description:
-      "Routine cleanings and exams, plus fillings and crowns when you need them.",
+      "Most visits take about an hour. If something needs fixing, you see it on the screen and get the price first.",
   },
   {
     slug: "cosmetic-dentistry",
     name: "Cosmetic Dentistry",
     tagline: "Whitening, veneers, and bonding that look natural",
     description:
-      "Veneers, whitening, bonding, and smile makeovers planned around your face, so the result still looks like you.",
+      "We plan the work around your face and show you a preview on screen before we touch a tooth.",
   },
   {
     slug: "dental-implants",

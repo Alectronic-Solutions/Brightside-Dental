@@ -91,12 +91,25 @@ export default async function ServiceDetailPage({
         subtitle={service.tagline}
         image={heroImage}
       >
-        <Button href="/contact" size="lg">
-          Book a visit
-        </Button>
-        <Button href={PRACTICE.phoneHref} size="lg" variant="ghost">
-          Call {PRACTICE.phone}
-        </Button>
+        {content.closing.urgent ? (
+          <>
+            <Button href={PRACTICE.phoneHref} size="lg">
+              Call {PRACTICE.phone}
+            </Button>
+            <Button href="/contact" size="lg" variant="ghost">
+              Book a visit
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button href="/contact" size="lg">
+              Book a visit
+            </Button>
+            <Button href={PRACTICE.phoneHref} size="lg" variant="ghost">
+              Call {PRACTICE.phone}
+            </Button>
+          </>
+        )}
       </PageHero>
 
       <section id="what-to-expect" className="bg-white section-y">
@@ -140,7 +153,7 @@ export default async function ServiceDetailPage({
 
       <section id="who-its-for" className="bg-teal-light section-y">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <h2 className="title-lg">A good fit if this is you</h2>
+          <h2 className="title-lg">{content.closing.urgent ? "Call us for any of these" : "A good fit if this is you"}</h2>
           <ul className="rows text-xl font-medium text-navy">
             {content.forYou.map((item) => (
               <li key={item} className="py-5">
@@ -159,8 +172,10 @@ export default async function ServiceDetailPage({
       </section>
 
       <CTABanner
-        heading="Get it looked at"
-        subtext={`Book your ${service.name.toLowerCase()} visit. Same-week openings are usually available.`}
+        heading={content.closing.heading}
+        subtext={content.closing.text}
+        urgent={content.closing.urgent}
+        tooth={!content.closing.urgent}
       />
 
       <nav aria-labelledby="related" className="bg-white section-y">

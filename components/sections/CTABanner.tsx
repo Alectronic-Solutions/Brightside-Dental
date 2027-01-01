@@ -9,12 +9,15 @@ interface CTABannerProps {
   subtext?: string;
   /** The tooth rolls in beside the words. The home page already has one. */
   tooth?: boolean;
+  /** Puts a phone call first, for people who should not be filling in a form. */
+  urgent?: boolean;
 }
 
 export function CTABanner({
   heading = "Book your first visit",
   subtext = "New patients are welcome. No insurance? Ask us about payment plans.",
   tooth = true,
+  urgent = false,
 }: CTABannerProps) {
   return (
     <section className={`relative overflow-hidden bg-sun text-navy ${tooth ? "pb-64 pt-16 md:py-32" : "py-16 md:py-24"}`}>
@@ -36,11 +39,11 @@ export function CTABanner({
           <p className={`mt-5 max-w-[48ch] text-lg ${tooth ? "md:max-w-[32ch] lg:max-w-[48ch]" : ""}`}>{subtext}</p>
         </div>
         <div className={`flex flex-col gap-3 sm:flex-row ${tooth ? "" : "md:flex-col"}`}>
-          <Button href="/contact" size="lg" className="!bg-navy !text-white hover:!bg-teal-dark">
-            Book a visit
+          <Button href={urgent ? PRACTICE.phoneHref : "/contact"} size="lg" className="!bg-navy !text-white hover:!bg-teal-dark">
+            {urgent ? `Call ${PRACTICE.phone}` : "Book a visit"}
           </Button>
           <Button href={PRACTICE.smsHref} size="lg" variant="outline">
-            Text {PRACTICE.phone}
+            {urgent ? "Text us" : `Text ${PRACTICE.phone}`}
           </Button>
         </div>
       </div>

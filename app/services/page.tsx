@@ -34,7 +34,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         title="What we do"
-        subtitle="Everything from six-month cleanings to implants and smile makeovers, handled by one team in our Sacramento office."
+        subtitle="From six-month cleanings to implants, with the same three people every time."
         image={IMAGES.office.imaging}
       />
 
