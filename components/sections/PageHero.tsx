@@ -25,7 +25,7 @@ export function PageHero({ title, subtitle, children, image }: PageHeroProps) {
           <img
             src={image.src}
             srcSet={small && `${small} 800w, ${image.src} 1600w`}
-            sizes="(min-width: 768px) 46vw, 100vw"
+            sizes="(min-width: 768px) max(46vw, 690px), 100vw"
             alt={image.alt}
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover"
