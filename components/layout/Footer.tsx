@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container-page flex flex-wrap gap-x-6 border-t border-white/20 py-5 text-sm text-white/80">
-        <p className="mr-auto flex min-h-9 items-center">© {new Date().getFullYear()} {PRACTICE.name}</p>
+        <p className="mr-4 flex min-h-9 items-center">© {new Date().getFullYear()} {PRACTICE.name}</p>
         {LEGAL.map((l) => <Link key={l.href} href={l.href} className={link}>{l.label}</Link>)}
       </div>
     </footer>
