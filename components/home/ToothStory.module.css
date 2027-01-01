@@ -147,7 +147,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: calc(var(--view) - 42px); /* the demo notice sits above the bar */
+    height: calc(var(--view) - var(--sample-bar, 0px)); /* the sample bar sits above the bar */
     min-height: 520px;
     padding: 0;
   }
@@ -173,7 +173,7 @@
     position: absolute;
     z-index: 3;
     right: max(2rem, calc((100vw - 80rem) / 2));
-    bottom: 2.75rem;
+    bottom: 5.75rem; /* clear of the chat button */
     font-weight: 600;
     text-decoration: underline 2px;
     text-underline-offset: 6px;
@@ -208,12 +208,12 @@
     height: 2px;
     background: var(--color-navy);
   }
-  .enamel { top: 20%; }
-  .enamel::before { width: 4rem; }
-  .dentin { top: 34%; }
-  .dentin::before { width: 7.5rem; }
-  .nerve { top: 44%; }
-  .nerve::before { width: 12rem; }
+  .enamel { top: 12%; }
+  .enamel::before { width: calc(var(--tooth-h) * 0.135); }
+  .dentin { top: 22%; }
+  .dentin::before { width: calc(var(--tooth-h) * 0.23); }
+  .nerve { top: 32%; }
+  .nerve::before { width: calc(var(--tooth-h) * 0.264); }
 }
 
 @media (prefers-reduced-motion: reduce) {

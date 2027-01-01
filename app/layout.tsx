@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
+import "./sample-bar.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PRACTICE, SITE_URL } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 import { Chat } from "@/components/chat/Chat";
+import SampleBar from "@/components/layout/SampleBar";
 import DemoNotice from "./DemoNotice";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -80,10 +82,11 @@ export default function RootLayout({
     <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <DemoNotice />
+        <SampleBar />
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <DemoNotice />
         <Chat />
       </body>
     </html>
