@@ -195,14 +195,14 @@ html:has(dialog.menu[open]) { overflow: hidden; }
     .rolls { animation: rolls linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     .strike::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
     .paper { animation: paper linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: 50% 100%; }
-    .rows { border-top-color: transparent; position: relative; }
+    .rows { border-top-color: transparent; border-image: none; position: relative; }
     .rows::before {
       content: "";
       position: absolute;
       inset: -2px 0 auto;
       height: 2px;
       border: 0;
-      background: var(--color-navy);
+      background: linear-gradient(90deg, transparent, var(--color-teal) 12%, rgba(14, 31, 61, 0.25) 70%, transparent);
       transform-origin: 0 50%;
       animation: draw linear both;
       animation-timeline: view();
@@ -276,3 +276,19 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 @keyframes count { from { translate: -4rem 0; rotate: -14deg; } }
 @keyframes grow { from { clip-path: inset(20% 27% round 2.5rem); } to { clip-path: inset(0 0 round 0); } }
 @keyframes settle { from { scale: 1.3; } }
+
+/* Soft rules: a thin line that is clearest in the middle and melts away at both ends. */
+:is(.border-t, .border-b, .border-t-2, .border-b-2):is(.border-navy, .border-navy\/10, .border-navy\/15, .border-subtle):not(a, button, input, select, textarea, .border),
+.rows > * {
+  border-image: linear-gradient(90deg, transparent, rgba(14, 31, 61, 0.2) 12%, rgba(14, 31, 61, 0.2) 70%, transparent) 1;
+}
+:is(.border-t-2, .border-b-2).border-navy:not(a, button, input, select, textarea),
+.rows {
+  border-image: linear-gradient(90deg, transparent, var(--color-teal) 12%, rgba(14, 31, 61, 0.25) 70%, transparent) 1;
+}
+:is(.border-t, .border-b, .border-t-2):is(.border-white\/20, .border-white\/30, .border-white\/40):not(a, button, .border) {
+  border-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35) 12%, rgba(255, 255, 255, 0.35) 70%, transparent) 1;
+}
+@media (forced-colors: active) {
+  :is(.border-t, .border-b, .border-t-2, .border-b-2, .rows, .rows > *) { border-image: none; }
+}
