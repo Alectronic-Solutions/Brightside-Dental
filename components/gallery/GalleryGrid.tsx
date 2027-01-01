@@ -49,7 +49,7 @@ export function GalleryGrid() {
       <div className="mt-8 grid gap-x-5 gap-y-8 md:grid-cols-6">
         {PHOTOS[active].map((p) => (
           <figure key={p.label} className={p.span}>
-            <div className={cn("relative overflow-hidden rounded-3xl bg-teal-light", active === "team" ? "h-[26rem]" : "h-60 sm:h-80 md:h-[23rem]")}>
+            <div className={cn("drift relative overflow-hidden rounded-3xl bg-teal-light", active === "team" ? "h-[26rem]" : "h-60 sm:h-80 md:h-[23rem]")}>
               <Image src={p.src} alt={p.alt} fill className="object-cover object-top" sizes="(min-width: 768px) 60vw, 100vw" />
             </div>
             <figcaption className="mt-3 font-semibold text-navy">{p.label}</figcaption>

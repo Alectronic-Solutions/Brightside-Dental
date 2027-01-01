@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Roll } from "@/components/ui/Roll";
 import { WORK } from "@/lib/estimate";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -48,7 +49,7 @@ export function Estimate() {
           </fieldset>
         </div>
 
-        <div className="bg-white p-6 text-navy shadow-[0_30px_60px_-30px_rgba(14,31,61,0.45)] sm:p-10" aria-live="polite">
+        <div className="paper bg-white p-6 text-navy shadow-[0_30px_60px_-30px_rgba(14,31,61,0.45)] sm:p-10" aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-navy pb-4">
             <p className="font-display text-2xl font-bold">Treatment estimate</p>
             <p className="text-sm">Sample figures</p>
@@ -57,17 +58,17 @@ export function Estimate() {
             {work.lines.map(([label, price]) => (
               <div key={label} className="flex justify-between gap-6 border-b border-navy/15 py-4">
                 <dt>{label}</dt>
-                <dd>{money(price)}</dd>
+                <dd><Roll value={money(price)} /></dd>
               </div>
             ))}
             <div className="flex justify-between gap-6 border-b border-navy/15 py-4">
               <dt>{insured ? "Your insurance pays" : "Insurance"}</dt>
-              <dd>{insured ? `-${money(planPays)}` : "None"}</dd>
+              <dd>{insured ? <Roll value={`-${money(planPays)}`} /> : "None"}</dd>
             </div>
             <div className="flex flex-wrap items-end justify-between gap-x-6 pt-6">
               <dt className="pb-1 text-lg font-semibold">You pay</dt>
               <dd className="font-display text-[clamp(2.75rem,8vw,4.5rem)] font-extrabold leading-none tracking-[-0.03em] text-teal-field">
-                {money(due)}
+                <Roll value={money(due)} />
               </dd>
             </div>
           </dl>

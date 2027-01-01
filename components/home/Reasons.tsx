@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IMAGES } from "@/lib/images";
 
 const REASONS = [
@@ -16,18 +16,43 @@ const REASONS = [
 /** Services listed the way a patient would say them. */
 export function Reasons() {
   const [active, setActive] = useState(0);
+  const [before, setBefore] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+  const pointing = useRef(false);
+  const show = (i: number) => {
+    if (i === active) return;
+    setBefore(active);
+    setActive(i);
+  };
+  const showRef = useRef(show);
+  showRef.current = show;
+
+  // The photo follows the row in the middle of the screen, unless the visitor is pointing at one.
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    const rows = Array.from(list.current?.children ?? []);
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && !pointing.current && showRef.current(rows.indexOf(e.target))),
+      { rootMargin: "-50% 0px -49% 0px" },
+    );
+    rows.forEach((row) => seen.observe(row));
+    return () => seen.disconnect();
+  }, []);
   return (
     <section className="bg-white section-y">
       <div className="container-page">
         <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold">What brings you in?</h2>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-          <ul className="border-t-2 border-navy">
+          <ul ref={list} className="border-t-2 border-navy" onPointerLeave={() => (pointing.current = false)}>
             {REASONS.map((r, i) => (
               <li key={r.href} className="border-b border-navy/15">
                 <Link
                   href={r.href}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
+                  onMouseEnter={() => {
+                    pointing.current = true;
+                    show(i);
+                  }}
+                  onFocus={() => show(i)}
                   className="group flex items-center gap-4 py-4 sm:py-5"
                 >
                   <Image src={r.image.card} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-lg object-cover lg:hidden" />
@@ -49,7 +74,8 @@ export function Reasons() {
                 alt=""
                 fill
                 sizes="440px"
-                className={`object-cover transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
+                style={{ "--from": `${10 + active * 20}%` } as React.CSSProperties}
+                className={`object-cover ${i === active ? "mirror z-[2]" : i === before ? "z-[1]" : "invisible"}`}
               />
             ))}
           </div>

@@ -21,7 +21,7 @@ export function PageHero({ title, subtitle, children, image }: PageHeroProps) {
         {children && <div className="mt-8 flex flex-wrap gap-2 max-sm:[&>*]:px-3.5 sm:gap-3">{children}</div>}
       </div>
       {image && (
-        <div className="relative h-56 md:h-auto">
+        <div className="lean relative h-56 overflow-hidden md:h-auto">
           <img
             src={image.src}
             srcSet={small && `${small} 800w, ${image.src} 1600w`}

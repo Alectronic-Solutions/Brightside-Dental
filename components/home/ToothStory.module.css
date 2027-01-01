@@ -65,6 +65,34 @@
 .story[data-open] .shell { opacity: calc((1 - var(--o)) * 2.2); }
 .labels { display: none; }
 
+/* A wet highlight, cut to the shape of the tooth. It crosses once on arrival, then follows the pointer. */
+.light { display: none; }
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .tooth { rotate: calc(var(--lean, 0) * 1deg); transition: rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .light {
+    --at: 0;
+    display: block;
+    position: absolute;
+    inset: 0;
+    mask: var(--tooth) 0 0 / 100% 100% no-repeat;
+    background: radial-gradient(circle at var(--lx, 50%) var(--ly, 20%), rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.16) 16%, transparent 34%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .story[data-lit] .light { opacity: 1; }
+  .story:not([data-lit]) .light {
+    mix-blend-mode: overlay;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.85) 50%, transparent 58%) no-repeat;
+    background-size: 300% 100%;
+    animation: gleam 1.6s 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+@keyframes gleam {
+  from { opacity: 1; background-position: 100% 0; }
+  to { opacity: 1; background-position: 0 0; }
+}
+
 /* ---------- first screen ---------- */
 .hero {
   position: relative;

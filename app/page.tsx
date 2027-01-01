@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <ToothStory />
-      <CTABanner heading="Come in at $45, not $2,400" subtext="Most of these start as something you can't feel. A checkup is how we find it first." />
+      <CTABanner tooth={false} heading={<>Come in at $45, not <span className="strike">$2,400</span></>} subtext="Most of these start as something you can't feel. A checkup is how we find it first." />
       <Reasons />
       <Estimate />
       <People />

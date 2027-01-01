@@ -100,7 +100,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-5">
             {ROOMS.map((r) => (
               <figure key={r.label} className={r.wide ? "sm:col-span-3" : "sm:col-span-2"}>
-                <div className="relative h-60 overflow-hidden rounded-3xl bg-teal-light sm:h-80">
+                <div className="drift relative h-60 overflow-hidden rounded-3xl bg-teal-light sm:h-80">
                   <Image src={r.image.thumb} alt={r.image.alt} fill className="object-cover" sizes="(min-width: 640px) 60vw, 100vw" />
                 </div>
                 <figcaption className="mt-3 font-semibold text-navy">{r.label}</figcaption>
@@ -120,7 +120,7 @@ export default function AboutPage() {
 
 function Photo({ image, className, sizes }: { image: { src: string; alt: string }; className: string; sizes: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-3xl bg-teal-light ${className}`}>
+    <div className={`drift relative overflow-hidden rounded-3xl bg-teal-light ${className}`}>
       <Image src={image.src} alt={image.alt} fill className="object-cover object-top" sizes={sizes} />
     </div>
   );

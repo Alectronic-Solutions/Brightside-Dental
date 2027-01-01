@@ -61,12 +61,24 @@ export function ToothStory() {
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    // The exam light follows the pointer, and the tooth leans a little toward it.
+    const point = (e: PointerEvent) => {
+      if (reduced.matches || e.pointerType !== "mouse") return;
+      const box = el.querySelector(`.${s.tooth}`)?.getBoundingClientRect();
+      if (!box) return;
+      el.style.setProperty("--lx", `${(((e.clientX - box.left) / box.width) * 100).toFixed(1)}%`);
+      el.style.setProperty("--ly", `${(((e.clientY - box.top) / box.height) * 100).toFixed(1)}%`);
+      el.style.setProperty("--lean", (((e.clientX / window.innerWidth) * 2 - 1) * 2.4).toFixed(2));
+      el.dataset.lit = "";
+    };
+    el.addEventListener("pointermove", point, { passive: true });
     update();
     el.dataset.live = "";
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     return () => {
       cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", point);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     };
@@ -84,6 +96,7 @@ export function ToothStory() {
               ))}
             {ready && <img {...src("shell")} alt="" className={s.shell} />}
             <img {...src("whole")} alt="" className={s.whole} fetchPriority="high" />
+            <div className={s.light} style={{ "--tooth": `url(${file("whole", 800)})` } as React.CSSProperties} />
             <div className={s.labels} data-on={(open && stage === 0) || undefined}>
               <span className={s.enamel}>Enamel</span>
               <span className={s.dentin}>Dentin</span>

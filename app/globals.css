@@ -167,3 +167,60 @@ dialog.menu {
   overscroll-behavior: contain;
 }
 html:has(dialog.menu[open]) { overflow: hidden; }
+
+/* ---------- movement ----------
+   Tied to scrolling or to something the visitor did, so nothing runs by itself.
+   Browsers without scroll timelines, and reduced motion, get the finished picture. */
+.roll { display: inline-flex; line-height: 1.1; }
+.roll-slot { display: inline-block; height: 1.1em; overflow: hidden; }
+.roll-strip { display: block; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.roll-strip > span { display: block; height: 1.1em; }
+.strike { position: relative; white-space: nowrap; }
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 0.1em;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The next photo opens from the row you are on, like a mouth mirror coming round. */
+  .mirror { animation: mirror 0.7s cubic-bezier(0.5, 0, 0.1, 1) both; }
+  @supports (animation-timeline: view()) {
+    .drift > img { animation: drift linear both; animation-timeline: view(); }
+    .lean > img { animation: lean linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    .rolls { animation: rolls linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .strike::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .paper { animation: paper linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: 50% 100%; }
+    .rows { border-top-color: transparent; position: relative; }
+    .rows::before {
+      content: "";
+      position: absolute;
+      inset: -2px 0 auto;
+      height: 2px;
+      border: 0;
+      background: var(--color-navy);
+      transform-origin: 0 50%;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes mirror { from { clip-path: circle(0% at 0% var(--from, 50%)); } to { clip-path: circle(150% at 0% var(--from, 50%)); } }
+@keyframes drift { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+@keyframes lean { from { transform: none; } to { transform: translateY(6%) scale(1.1); } }
+@keyframes rolls { from { rotate: 38deg; translate: 7rem 3rem; } to { rotate: 9deg; } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes paper { from { transform: rotate(3.5deg) translateY(4rem); } to { transform: rotate(-1deg); } }
+
+/* Services page: each one slides up over the last, like cards in a file. */
+.file { position: relative; }
+@media (min-width: 1000px) and (min-height: 700px) {
+  .file { position: sticky; top: 72px; min-height: calc(100svh - 72px); }
+}
+/* Tabbing back to a covered panel brings it to the front. */
+.file:has(:focus-visible) { z-index: 2; }

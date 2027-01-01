@@ -30,7 +30,7 @@ function Person({ image, name, role, note, className = "" }: {
 }) {
   return (
     <figure className={className}>
-      <div className="relative h-[340px] overflow-hidden rounded-3xl bg-teal-light sm:h-[420px]">
+      <div className="drift relative h-[340px] overflow-hidden rounded-3xl bg-teal-light sm:h-[420px]">
         <Image src={image.src} alt={image.alt} fill className="object-cover object-top" sizes="(min-width: 1024px) 560px, 100vw" />
       </div>
       <figcaption className="mt-4">

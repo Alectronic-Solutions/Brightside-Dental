@@ -1,6 +1,6 @@
+/* eslint-disable @next/next/no-img-element -- srcset is hand-set so phones get the small file */
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { SERVICES } from "@/lib/constants";
@@ -21,6 +21,14 @@ const PHOTOS = [
   IMAGES.services.emergency,
 ];
 
+const LOOKS = [
+  { field: "bg-teal-light", ink: "", button: "outline", extra: "" },
+  { field: "bg-navy text-white on-dark", ink: "text-white", button: "ghost", extra: "" },
+  { field: "bg-white", ink: "", button: "outline", extra: "" },
+  { field: "bg-teal-field text-white on-dark", ink: "text-white", button: "ghost", extra: "" },
+  { field: "bg-navy text-white on-dark", ink: "text-white", button: "ghost", extra: "" },
+] as const;
+
 export default function ServicesPage() {
   return (
     <>
@@ -30,29 +38,33 @@ export default function ServicesPage() {
         image={IMAGES.office.imaging}
       />
 
-      <section className="bg-white section-y">
-        <div className="container-page grid gap-16 md:gap-24">
-          {SERVICES.map((service, i) => (
-            <Link
-              key={service.slug}
-              href={`/services/${service.slug}`}
-              className="group grid items-center gap-6 md:grid-cols-2 md:gap-14"
-            >
-              <div className={`relative h-64 overflow-hidden rounded-3xl bg-teal-light sm:h-80 md:h-[26rem] ${i % 2 ? "md:order-2" : ""}`}>
-                <Image src={PHOTOS[i].card} alt="" fill className="object-cover" sizes="(min-width: 768px) 560px, 100vw" />
-              </div>
-              <div>
-                <h2 className="title-lg group-hover:text-teal-field">{service.name}</h2>
-                <p className="mt-3 text-xl font-semibold text-navy">{service.tagline}</p>
-                <p className="mt-3 max-w-[46ch] text-lg">{service.description}</p>
-                <span className="text-link mt-4 group-hover:text-teal-field">
+      {SERVICES.map((service, i) => {
+        const look = LOOKS[i];
+        return (
+          <section key={service.slug} className={`file grid lg:grid-cols-[1fr_1.15fr] ${look.field}`}>
+            <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-80rem)/2))] lg:pr-14">
+              <h2 className={`text-[clamp(2.5rem,5.4vw,5rem)] font-extrabold leading-[0.98] ${look.ink}`}>{service.name}</h2>
+              <p className="mt-5 text-xl font-semibold">{service.tagline}</p>
+              <p className="mt-3 max-w-[44ch] text-lg">{service.description}</p>
+              <p className="mt-8">
+                <Button href={`/services/${service.slug}`} size="lg" variant={look.button} className={look.extra}>
                   How it works<span className="sr-only">: {service.name}</span>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+                </Button>
+              </p>
+            </div>
+            <div className="drift relative h-72 overflow-hidden sm:h-96 lg:h-auto">
+              <img
+                src={PHOTOS[i].src}
+                srcSet={`${PHOTOS[i].card} 800w, ${PHOTOS[i].src} 1600w`}
+                sizes="(min-width: 1024px) 54vw, 100vw"
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </section>
+        );
+      })}
 
       <CTABanner
         heading="Not sure which one you need?"
