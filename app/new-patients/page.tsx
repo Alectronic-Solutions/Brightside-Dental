@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
+import { Grow } from "@/components/sections/Grow";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { Button } from "@/components/ui/Button";
 import { IMAGES } from "@/lib/images";
@@ -88,6 +89,8 @@ export default function NewPatientsPage() {
           </ol>
         </div>
       </section>
+
+      <Grow image={IMAGES.office.smile1} focus={80}>About an hour later, you leave with a plan and a price.</Grow>
 
       <section id="insurance" className="scroll-mt-24 bg-teal-light section-y">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">

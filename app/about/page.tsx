@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { Grow } from "@/components/sections/Grow";
 import { PageHero } from "@/components/sections/PageHero";
 import { IMAGES } from "@/lib/images";
 
@@ -28,7 +29,7 @@ const VALUES = [
 ];
 
 const ROOMS = [
-  { label: "Where you wait", image: IMAGES.office.waiting, wide: true },
+  { label: "Where we take a look", image: IMAGES.office.equipment, wide: true },
   { label: "Where we talk it over", image: IMAGES.office.consultation, wide: false },
   { label: "Where the work happens", image: IMAGES.office.treatmentRoom, wide: false },
   { label: "Where you see your own scan", image: IMAGES.office.imaging, wide: true },
@@ -88,6 +89,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Grow image={IMAGES.office.waiting} focus={14}>Sit anywhere. Nobody will hand you a clipboard.</Grow>
 
       <section className="bg-white section-y">
         <div className="container-page">

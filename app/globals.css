@@ -224,3 +224,55 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 }
 /* Tabbing back to a covered panel brings it to the front. */
 .file:has(:focus-visible) { z-index: 2; }
+
+/* A photo that opens up to fill the screen (components/sections/Grow.tsx). */
+.grow-stage { position: relative; display: grid; align-items: end; height: min(92svh, 60rem); overflow: clip; }
+.grow-photo { position: absolute; inset: 0; overflow: hidden; background: var(--color-navy); }
+.grow-photo img { width: 100%; height: 100%; object-fit: cover; }
+.grow-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 20 44 / 0.94), rgb(8 20 44 / 0.72) 34%, rgb(8 20 44 / 0) 72%); }
+.grow-words { position: relative; padding-bottom: clamp(3rem, 8vw, 6rem); }
+.grow-words p { max-width: 17ch; color: #fff; font-family: var(--font-display); font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+
+/* ---------- coming into focus ----------
+   The site is about seeing clearly, so things arrive out of focus and sharpen as you scroll to them.
+   No opacity: words are always there, they just get sharper. Done a fifth of the way up the screen. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main .title-lg,
+    main h2[class*="clamp"],
+    main .rows > *,
+    main .title-lg + p,
+    main figcaption,
+    .file h2 ~ p {
+      animation: focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    main .title-lg, main h2[class*="clamp"] { --soft: 16px; --from: 1.08; transform-origin: 0 50%; }
+    /* These panels stop under the header, so their words have to be sharp before that. */
+    main .file h2, main .file h2 ~ p { animation-range: entry 0% entry 90%; }
+    main .file h2 ~ p:focus-within,
+    main .rows > :focus-within, main .rows > *:has(:focus-visible) { animation: none; }
+    main figure > .drift, main .grid > .drift:not(.file *) {
+      animation: lens linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    main ol.rows > li > span[aria-hidden] {
+      animation: count linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .grow-scene { height: 190svh; }
+    .grow-stage { position: sticky; top: 0; height: 100svh; }
+    .grow-scene { view-timeline: --grow block; }
+    .grow-photo { animation: grow linear both; animation-timeline: --grow; animation-range: entry 40% contain 75%; }
+    .grow-photo img { animation: settle linear both; animation-timeline: --grow; animation-range: entry 40% contain 100%; }
+    .grow-words p { --soft: 22px; --from: 1; --up: 4rem; animation: focus linear both; animation-timeline: --grow; animation-range: contain 15% contain 70%; }
+  }
+}
+@keyframes focus { from { filter: blur(var(--soft, 8px)); scale: var(--from, 1); translate: 0 var(--up, 1.25rem); } }
+@keyframes lens { from { filter: blur(14px) saturate(0.6); scale: 0.86; } }
+@keyframes count { from { translate: -4rem 0; rotate: -14deg; } }
+@keyframes grow { from { clip-path: inset(20% 27% round 2.5rem); } to { clip-path: inset(0 0 round 0); } }
+@keyframes settle { from { scale: 1.3; } }
