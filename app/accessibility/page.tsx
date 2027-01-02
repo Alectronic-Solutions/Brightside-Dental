@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     title: "What we aim for",
-    content: <p>This site is built to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>,
+    content: <p>This site is built to the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. That is the standard the Americans with Disabilities Act rule for public websites uses.</p>,
   },
   {
     title: "Keyboard",
@@ -22,15 +22,15 @@ const SECTIONS = [
   },
   {
     title: "Color and text size",
-    content: <p>Text is checked for contrast against its background. You can zoom to 200% without losing anything.</p>,
+    content: <p>Text stands out from its background by at least 4.5 to 1. You can double its size, and every page fits a screen 320 pixels wide without sideways scrolling.</p>,
   },
   {
     title: "Motion",
-    content: <p>The tooth on the home page moves only as you scroll. If your device is set to reduce motion, the animated transitions are turned off.</p>,
+    content: <p>The film at the top of the home page has a pause button. Everything else moves only as you scroll. If your device is set to reduce motion, the film does not play and nothing slides into place.</p>,
   },
   {
     title: "How it was checked",
-    content: <p>Automated tests ran on phone and desktop sizes, along with keyboard checks. No one has tested it with every screen reader, so a problem could still have slipped through.</p>,
+    content: <p>In January 2027 every page was tested with axe, a tool that looks for accessibility mistakes, at phone and desktop sizes. The site was also used with the keyboard alone, with larger text, with high contrast colors and with reduced motion. People who use a screen reader or a magnifier every day have not tried it yet, and they may notice things these checks miss.</p>,
   },
   {
     title: "Tell us about a problem",

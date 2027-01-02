@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useCallback, useId, cloneElement, isValidElement, type ReactElement } from "react";
+import { useState, useId, cloneElement, isValidElement, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
-import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SERVICES, PRACTICE } from "@/lib/constants";
 import { cn } from "@/lib/cn";
+import ThankYou from "./ThankYou";
 
 interface FormValues {
   fullName: string;
@@ -20,24 +20,11 @@ interface FormValues {
   consent: boolean;
 }
 
-const DAY_LABELS: Record<FormValues["preferredDay"], string> = {
-  "mon-thu": "Mon to Thu",
-  friday: "Friday",
-  either: "Any weekday",
-};
-
 const inputBase =
   "w-full min-h-[52px] rounded-xl border bg-white px-4 py-3 text-navy placeholder:text-warmgray";
 
-function serviceLabel(value: string) {
-  if (value === "general-checkup") return "Checkup and cleaning";
-  if (value === "not-sure") return "Not sure yet";
-  return SERVICES.find((s) => s.slug === value)?.name ?? value;
-}
-
 export function AppointmentForm() {
-  const [sent, setSent] = useState<FormValues | null>(null);
-  const focusSuccess = useCallback((node: HTMLHeadingElement | null) => { node?.focus(); }, []);
+  const [done, setDone] = useState(false);
   const {
     register,
     handleSubmit,
@@ -52,53 +39,18 @@ export function AppointmentForm() {
     },
   });
 
-  /* Demo: nothing leaves the browser. A live site would post to the office here. */
-  const onSubmit = (data: FormValues) => setSent(data);
+  /* Nothing leaves the browser: the thank-you window says so. A live site would post to the office here. */
+  const onSubmit = () => {
+    reset();
+    setDone(true);
+  };
 
   const fieldError = (name: keyof FormValues) =>
     errors[name] ? "border-red-700" : "border-navy/50";
 
   return (
     <div>
-        {sent ? (
-          <div className="py-4">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-teal-field text-white">
-              <Check className="h-7 w-7" strokeWidth={3} aria-hidden="true" />
-            </span>
-            <h2 ref={focusSuccess} tabIndex={-1} className="mt-5 text-4xl font-extrabold">
-              Demo request complete
-            </h2>
-            <p className="mt-3 max-w-[46ch] text-lg">
-              Nothing was sent or saved, because Brightside is not a real office. On a live site the front desk would get
-              this right away:
-            </p>
-            <dl className="mt-6 border-t-2 border-navy">
-              {[
-                ["Name", sent.fullName],
-                ["Reason", serviceLabel(sent.service)],
-                ["When", `${DAY_LABELS[sent.preferredDay]}, ${sent.preferredTime}`],
-                ["Call back at", sent.phone],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-6 border-b border-navy/15 py-3">
-                  <dt>{k}</dt>
-                  <dd className="text-right font-semibold text-navy [overflow-wrap:anywhere]">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <Button
-              variant="outline"
-              className="mt-7"
-              onClick={() => {
-                reset();
-                setSent(null);
-              }}
-            >
-              Start over
-            </Button>
-          </div>
-        ) : (
           <form
-            key="form"
             onSubmit={handleSubmit(onSubmit)}
             noValidate
             className="space-y-5"
@@ -108,7 +60,7 @@ export function AppointmentForm() {
                 Request an appointment
               </h2>
               <p className="mt-3 max-w-[52ch]">
-                This is a demo form, so nothing you type is sent. For a dental
+                Fields marked <span className="text-teal">*</span> are required. This is a demo form, so nothing you type is sent. For a dental
                 emergency a real office would want you to call{" "}
                 <a href={PRACTICE.phoneHref} className="font-medium text-teal-dark hover:underline">
                   {PRACTICE.phone}
@@ -282,7 +234,7 @@ export function AppointmentForm() {
               Send request
             </Button>
           </form>
-        )}
+      <ThankYou open={done} onClose={() => setDone(false)} />
     </div>
   );
 }

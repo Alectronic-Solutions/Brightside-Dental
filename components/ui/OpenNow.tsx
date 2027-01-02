@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /** Live open or closed line, worked out in Sacramento time. */
-export function OpenNow({ className }: { className?: string }) {
+export function OpenNow({ className, as: Tag = "p" }: { className?: string; as?: "h2" | "p" }) {
   const [text, setText] = useState("Open Monday to Friday");
   useEffect(() => {
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -17,5 +17,5 @@ export function OpenNow({ className }: { className?: string }) {
     else if (weekday && hour < close) setText(`Open now until ${close - 12} PM`);
     else setText(`Closed right now. Open ${["Fri", "Sat", "Sun"].includes(day) ? "Monday" : "tomorrow"} at 8 AM`);
   }, []);
-  return <p className={className}>{text}</p>;
+  return <Tag className={className}>{text}</Tag>;
 }

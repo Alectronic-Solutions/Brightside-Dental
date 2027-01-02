@@ -13,7 +13,7 @@ export default function DemoNotice() {
         lineHeight: 1.5,
         padding: "10px 16px",
         textAlign: "center",
-        fontFamily: "system-ui, sans-serif",
+        fontFamily: "inherit",
       }}
     >
       Fictional business. This is a concept website built by{" "}

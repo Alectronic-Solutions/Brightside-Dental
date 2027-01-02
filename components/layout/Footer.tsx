@@ -51,6 +51,8 @@ export function Footer() {
             <li><a href={PRACTICE.smsHref} className={link}>Text {PRACTICE.phone}</a></li>
             <li><a href={PRACTICE.phoneHref} className={link}>Call {PRACTICE.phone}</a></li>
             <li><a href={`mailto:${PRACTICE.email}`} className={link}>{PRACTICE.email}</a></li>
+            {/* The chat puts its link here once it has loaded. */}
+            <li data-chat-slot={link} />
           </ul>
           <dl className="mt-3 max-w-[260px] text-white/80">
             {Object.entries(PRACTICE.hours).map(([days, time]) => (

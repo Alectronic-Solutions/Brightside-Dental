@@ -37,7 +37,7 @@ export default function ContactPage() {
           </div>
 
           <div className="min-w-0">
-            <OpenNow className="font-display text-3xl font-bold leading-tight text-navy" />
+            <OpenNow as="h2" className="font-display text-3xl font-bold leading-tight text-navy" />
             <dl className="rows mt-5">
               {Object.entries(PRACTICE.hours).map(([days, time]) => (
                 <div key={days} className="flex justify-between gap-4 py-3">
