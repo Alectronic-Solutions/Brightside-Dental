@@ -1,64 +1,46 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { GoogleStars, GoogleG } from "@/components/reviews/ReviewCard";
-import { ReviewsGrid } from "@/components/reviews/ReviewsGrid";
-import { PRACTICE } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Patient Reviews",
-  description:
-    "Read patient reviews of Brightside Dental in Sacramento, CA, filterable by general dentistry, cosmetic dentistry, implants, Invisalign, and emergency care.",
+  title: "Sample Reviews",
+  description: "Where a real practice's reviews would go. Everything on this page is a sample written for the demo.",
   alternates: { canonical: "/reviews" },
 };
+
+const SAMPLES = [
+  { quote: "I put off going for years because I get nervous. They told me what they were doing the whole time and stopped when I asked.", about: "General dentistry", href: "/services/general-dentistry" },
+  { quote: "Cracked a tooth on a Tuesday morning and was in the chair that afternoon.", about: "Emergency visit", href: "/services/emergency-dentistry" },
+  { quote: "I knew the total before I agreed to anything, and the bill matched the paper.", about: "Dental implant", href: "/services/dental-implants" },
+  { quote: "Nobody at work noticed the aligners until I pointed them out.", about: "Clear aligners", href: "/services/invisalign" },
+];
 
 export default function ReviewsPage() {
   return (
     <>
       <PageHero
-        label="Reviews"
-        title="What patients say about Brightside"
-        subtitle="Reviews from our patients. Filter by service to read what others said about the same treatment."
-        bgImage={IMAGES.office.waiting.src}
+        title="Sample reviews"
+        subtitle="Brightside is a made-up practice, so we wrote these four as examples. A real office would show its own patients here."
+        image={IMAGES.office.equipment}
       />
-
       <section className="bg-white section-y">
-        <div className="container-page">
-          <AnimatedSection className="flex flex-col items-center gap-4 border-b border-subtle pb-10 text-center">
-            <div className="flex items-center gap-3">
-              <span className="text-4xl font-bold text-charcoal">{PRACTICE.googleRating}</span>
-              <div>
-                <GoogleStars count={5} />
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-warmgray">
-                  <GoogleG />
-                  {PRACTICE.reviewCount} Google reviews
-                </p>
-              </div>
-            </div>
-            <a
-              href={PRACTICE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
-            >
-              See all {PRACTICE.reviewCount} reviews on Google
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </AnimatedSection>
-
-          <div className="mt-10">
-            <ReviewsGrid />
-          </div>
-        </div>
+        <ul className="container-page">
+          {SAMPLES.map((r) => (
+            <li key={r.href} className="grid gap-3 border-b border-navy/15 py-10 first:pt-0 md:grid-cols-[1fr_220px] md:gap-12">
+              <blockquote className="font-display text-[clamp(1.5rem,3.2vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-navy">
+                &ldquo;{r.quote}&rdquo;
+              </blockquote>
+              <p className="md:pt-2">
+                <span className="block font-semibold text-navy">Sample review, not a real patient</span>
+                <Link href={r.href} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-teal-dark">{r.about}</Link>
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <CTABanner
-        heading="Ready to book a visit?"
-        subtext="New patients are welcome, and same-week appointments are usually available."
-      />
+      <CTABanner tooth={false} />
     </>
   );
 }

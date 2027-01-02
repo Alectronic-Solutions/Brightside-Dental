@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { Accordion } from "@/components/ui/Accordion";
 import { FaqJumpNav } from "@/components/faq/FaqJumpNav";
 import { SERVICES } from "@/lib/constants";
@@ -36,7 +33,7 @@ export default function FAQPage() {
     ...serviceGroups.map(({ service, content }) => ({
       id: service.slug,
       label: service.name,
-      title: service.tagline,
+      title: service.name,
       href: `/services/${service.slug}`,
       items: content!.faqs,
     })),
@@ -60,56 +57,35 @@ export default function FAQPage() {
       />
 
       <PageHero
-        label="FAQ"
-        title="Frequently asked questions"
+        title="Questions, answered"
         subtitle="Answers to the questions patients ask us most about insurance, cost, first visits, and each of our services. If yours isn't here, call the office."
-        bgImage={IMAGES.office.consultation.src}
+        image={IMAGES.office.consultation}
       />
 
       <FaqJumpNav
-        groups={groups.map(({ id, label, items }) => ({
-          id,
-          label,
-          count: items.length,
-        }))}
+        groups={groups.map(({ id, label }) => ({ id, label }))}
       />
 
-      <div className="bg-offwhite py-14 sm:py-20 md:py-24">
+      <div className="bg-white py-14 sm:py-20 md:py-24">
         <div className="container-page grid gap-20 sm:gap-28">
           {groups.map(({ id, label, title, href, items }) => (
             <section
               key={id}
               id={id}
               aria-labelledby={`${id}-heading`}
-              className="scroll-mt-24"
+              className="grid scroll-mt-36 gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16"
             >
-              <AnimatedSection className="mx-auto max-w-2xl text-center">
-                <SectionLabel className="justify-center">{label}</SectionLabel>
-                <h2
-                  id={`${id}-heading`}
-                  className="text-balance text-2xl text-charcoal sm:text-3xl md:text-4xl"
-                >
+              <div className="lg:sticky lg:top-40 lg:self-start">
+                <h2 id={`${id}-heading`} className="text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold">
                   {title}
                 </h2>
                 {href && (
-                  <Link
-                    href={href}
-                    className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-dark transition-colors hover:text-teal"
-                  >
-                    More about {label}
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[3px]"
-                      aria-hidden="true"
-                    />
+                  <Link href={href} className="text-link mt-3">
+                    More about {label.toLowerCase()}
                   </Link>
                 )}
-              </AnimatedSection>
-              <AnimatedSection
-                delay={0.1}
-                className="mx-auto mt-8 w-full max-w-3xl sm:mt-10"
-              >
-                <Accordion items={items} defaultOpen={null} align="center" />
-              </AnimatedSection>
+              </div>
+              <Accordion items={items} />
             </section>
           ))}
         </div>

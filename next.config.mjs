@@ -1,7 +1,8 @@
 // Only apply the GitHub Pages sub-path in production builds, so local dev
 // serves at the plain root (http://localhost:3000/) instead of requiring
 // the /Brightside-Dental prefix.
-const basePath = process.env.NODE_ENV === "production" ? "/Brightside-Dental" : "";
+// Cloudflare Pages (the preview host) sets CF_PAGES and serves from the root too.
+const basePath = process.env.NODE_ENV === "production" && !process.env.CF_PAGES ? "/Brightside-Dental" : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

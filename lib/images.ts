@@ -12,7 +12,7 @@ export const IMAGES = {
   // which already includes the GitHub Pages sub-path.
   ogImage: {
     src: "/og-image.jpg",
-    alt: "Brightside Dental modern treatment room with natural light",
+    alt: "The words See what we see around a large white tooth on a teal background",
     width: 1200,
     height: 630,
   },
@@ -27,8 +27,8 @@ export const IMAGES = {
     mariaReyes: {
       src: `${BASE_PATH}/images/team/maria-reyes.webp`,
       alt: "Maria Reyes, Lead Dental Hygienist",
-      width: 800,
-      height: 1200,
+      width: 640,
+      height: 590,
     },
     jordanTran: {
       src: `${BASE_PATH}/images/team/jordan-tran.webp`,

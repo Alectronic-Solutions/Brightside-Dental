@@ -2,106 +2,60 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { cn } from "@/lib/cn";
 import { IMAGES } from "@/lib/images";
 
-const OFFICE_PHOTOS = [
-  { label: "Reception", image: IMAGES.office.reception, h: "h-52" },
-  { label: "Treatment Room", image: IMAGES.office.treatmentRoom, h: "h-[17rem]" },
-  { label: "Consultation Suite", image: IMAGES.office.consultation, h: "h-60" },
-  { label: "Modern Equipment", image: IMAGES.office.equipment, h: "h-48" },
-  { label: "Patient Lounge", image: IMAGES.office.waiting, h: "h-64" },
-  { label: "Digital Imaging", image: IMAGES.office.imaging, h: "h-52" },
-  { label: "Smile Results", image: IMAGES.office.smile1, h: "h-56" },
-  { label: "Happy Patients", image: IMAGES.office.smile2, h: "h-60" },
-] as const;
+const { office, team } = IMAGES;
 
-const TEAM_PHOTOS = [
-  { label: "Dr. Angela Chen, Lead Dentist and Founder", image: IMAGES.team.drChen },
-  { label: "Maria Reyes, Lead Dental Hygienist", image: IMAGES.team.mariaReyes },
-  { label: "Jordan Tran, Patient Care Coordinator", image: IMAGES.team.jordanTran },
-] as const;
-
-type Category = "office" | "team";
-
-const TABS: { id: Category; label: string }[] = [
-  { id: "office", label: "Office" },
-  { id: "team", label: "Team" },
-];
+/* span: columns out of 6 on wide screens */
+const PHOTOS = {
+  office: [
+    { label: "Patient lounge", src: office.waiting.thumb, alt: office.waiting.alt, span: "md:col-span-4" },
+    { label: "Front desk", src: office.reception.thumb, alt: office.reception.alt, span: "md:col-span-2" },
+    { label: "Treatment room", src: office.treatmentRoom.thumb, alt: office.treatmentRoom.alt, span: "md:col-span-3" },
+    { label: "Consultation room", src: office.consultation.thumb, alt: office.consultation.alt, span: "md:col-span-3" },
+    { label: "Digital scans", src: office.imaging.thumb, alt: office.imaging.alt, span: "md:col-span-2" },
+    { label: "Exam room", src: office.equipment.thumb, alt: office.equipment.alt, span: "md:col-span-4" },
+  ],
+  team: [
+    { label: "Dr. Angela Chen, dentist and founder", src: team.drChen.src, alt: team.drChen.alt, span: "md:col-span-2" },
+    { label: "Maria Reyes, hygienist", src: team.mariaReyes.src, alt: team.mariaReyes.alt, span: "md:col-span-2" },
+    { label: "Jordan Tran, front desk", src: team.jordanTran.src, alt: team.jordanTran.alt, span: "md:col-span-2" },
+  ],
+};
 
 export function GalleryGrid() {
-  const [active, setActive] = useState<Category>("office");
+  const [active, setActive] = useState<keyof typeof PHOTOS>("office");
 
   return (
     <div>
-      <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter gallery by category">
-        {TABS.map((tab) => (
+      <div className="flex gap-2" role="group" aria-label="Choose photos">
+        {(["office", "team"] as const).map((id) => (
           <button
-            key={tab.id}
+            key={id}
             type="button"
-            aria-pressed={active === tab.id}
-            onClick={() => setActive(tab.id)}
+            aria-pressed={active === id}
+            onClick={() => setActive(id)}
             className={cn(
-              "rounded-md border-hair px-4 py-2 text-sm font-medium transition-colors",
-              active === tab.id
-                ? "border-teal bg-teal text-white"
-                : "border-subtle bg-white text-warmgray hover:border-teal/40 hover:text-teal-dark",
+              "min-h-12 rounded-xl border-2 border-navy px-5 font-semibold",
+              active === id ? "bg-navy text-white" : "text-navy hover:bg-teal-light",
             )}
           >
-            {tab.label}
+            {id === "office" ? "Office" : "Team"}
           </button>
         ))}
       </div>
 
-      {active === "office" ? (
-        <AnimatedSection
-          key="office"
-          className="mt-8 columns-2 gap-4 md:columns-4 [&>*]:mb-4"
-        >
-          {OFFICE_PHOTOS.map((item) => (
-            <div
-              key={item.label}
-              className={`relative ${item.h} break-inside-avoid overflow-hidden rounded-xl border-hair border-subtle`}
-            >
-              <Image
-                src={item.image.thumb}
-                alt={item.image.alt}
-                fill
-                className="object-cover transition-transform duration-500 hover:scale-105"
-                sizes="(max-width: 768px) 50vw, 25vw"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/75 to-transparent p-3 pt-8">
-                <span className="block text-xs font-medium text-white/90">
-                  {item.label}
-                </span>
-              </div>
+      <div className="mt-8 grid gap-x-5 gap-y-8 md:grid-cols-6">
+        {PHOTOS[active].map((p) => (
+          <figure key={p.label} className={p.span}>
+            <div className={cn("drift relative overflow-hidden rounded-3xl bg-teal-light", active === "team" ? "h-[26rem]" : "h-60 sm:h-80 md:h-[23rem]")}>
+              <Image src={p.src} alt={p.alt} fill className="object-cover object-top" sizes="(min-width: 768px) 60vw, 100vw" />
             </div>
-          ))}
-        </AnimatedSection>
-      ) : (
-        <AnimatedSection key="team" className="mt-8 grid gap-6 sm:grid-cols-3">
-          {TEAM_PHOTOS.map((member) => (
-            <div
-              key={member.label}
-              className="relative h-72 overflow-hidden rounded-2xl border-hair border-subtle"
-            >
-              <Image
-                src={member.image.src}
-                alt={member.image.alt}
-                fill
-                className="object-cover object-top"
-                sizes="(max-width: 640px) 100vw, 33vw"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-4 pt-10">
-                <span className="block text-sm font-medium text-white/95">
-                  {member.label}
-                </span>
-              </div>
-            </div>
-          ))}
-        </AnimatedSection>
-      )}
+            <figcaption className="mt-3 font-semibold text-navy">{p.label}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   );
 }

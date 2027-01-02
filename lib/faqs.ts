@@ -4,11 +4,11 @@ import type { AccordionItemData } from "@/components/ui/Accordion";
 export const GENERAL_FAQS: AccordionItemData[] = [
   {
     q: "What insurance do you accept?",
-    a: "We're in-network with most major PPO plans, including Delta Dental, Cigna, Aetna, MetLife, BlueCross BlueShield, and United Concordia (including TRICARE Dental). We verify your benefits before you're ever billed and file claims directly, so you don't have to chase reimbursement. Don't see your plan listed? Call us and we'll check your coverage before your visit.",
+    a: "We work with most PPO dental plans. We verify your benefits before you're ever billed and file claims directly, so you don't have to chase reimbursement. Not sure about yours? Call us and we'll check your coverage before your visit.",
   },
   {
     q: "What if I don't have dental insurance?",
-    a: "You have two options. We accept CareCredit, a healthcare credit line with 0% interest for 12 months on qualifying treatment plans. We also run our own in-house payment plans with no third party and no hard credit check. You put $99 down and spread the rest over monthly payments for the length of your treatment.",
+    a: "You have two options. We accept a healthcare credit line with 0% interest for 12 months on qualifying treatment plans. We also run our own in-house payment plans with no third party and no hard credit check. You put $99 down and spread the rest over monthly payments for the length of your treatment.",
   },
   {
     q: "What should I expect at my first visit?",

@@ -7,47 +7,24 @@ const ADDRESS = {
 
 export const PRACTICE = {
   name: "Brightside Dental",
-  phone: "(209) 366-4287",
-  phoneHref: "tel:+12093664287",
+  // 555-01xx numbers are reserved for fiction, so this can never ring a real person.
+  phone: "(916) 555-0142",
+  phoneHref: "tel:+19165550142",
+  smsHref: "sms:+19165550142",
   postalAddress: ADDRESS,
   address: `${ADDRESS.city}, ${ADDRESS.region}`,
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sacramento+CA",
-  /** City-wide OpenStreetMap view with no pin, to match the general address. */
-  mapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=-121.5600%2C38.4900%2C-121.3600%2C38.6700&layer=mapnik",
   hours: {
-    "Mon–Thu": "8:00 AM – 5:00 PM",
-    Friday: "8:00 AM – 2:00 PM",
-    "Sat–Sun": "Closed",
+    "Mon to Thu": "8 AM to 5 PM",
+    Friday: "8 AM to 2 PM",
+    "Sat and Sun": "Closed",
   },
-  email: "hello@brightsidedental.com",
-  googleRating: 4.9,
-  reviewCount: 312,
-  yearsInPractice: 20,
-  patientsServed: "8,400+",
-  founded: 2006,
-  /** Patient portal login URL. While blank, the portal button links to the
-   *  contact page instead. */
-  patientPortalUrl: "",
-  /** Social profiles. Point at the platform home pages until the practice has
-   *  real accounts; the footer only renders icons for entries that have a URL. */
-  social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://www.instagram.com/",
-  },
+  email: "hello@brightside.example",
 } as const;
-
-export type ServiceIcon =
-  | "tooth"
-  | "sparkles"
-  | "anchor"
-  | "smile"
-  | "zap";
 
 export interface Service {
   slug: string;
   name: string;
-  icon: ServiceIcon;
   tagline: string;
   description: string;
 }
@@ -56,31 +33,27 @@ export const SERVICES: Service[] = [
   {
     slug: "general-dentistry",
     name: "General Dentistry",
-    icon: "tooth",
     tagline: "Checkups, cleanings, and fillings for every age",
     description:
-      "Routine cleanings and exams, plus fillings and crowns when you need them.",
+      "Most visits take about an hour. If something needs fixing, you see it on the screen and get the price first.",
   },
   {
     slug: "cosmetic-dentistry",
     name: "Cosmetic Dentistry",
-    icon: "sparkles",
     tagline: "Whitening, veneers, and bonding that look natural",
     description:
-      "Veneers, whitening, bonding, and smile makeovers planned around your face, so the result still looks like you.",
+      "We plan the work around your face and show you a preview on screen before we touch a tooth.",
   },
   {
     slug: "dental-implants",
     name: "Dental Implants",
-    icon: "anchor",
     tagline: "A permanent fix that feels like your own tooth",
     description:
       "Replace a missing tooth with an implant and crown that you brush and floss like the rest of your teeth.",
   },
   {
     slug: "invisalign",
-    name: "Invisalign",
-    icon: "smile",
+    name: "Clear Aligners",
     tagline: "Straighten your teeth without anyone noticing you're doing it",
     description:
       "Clear aligners for teens and adults. They are hard to spot, and you take them out to eat.",
@@ -88,7 +61,6 @@ export const SERVICES: Service[] = [
   {
     slug: "emergency-dentistry",
     name: "Emergency Dentistry",
-    icon: "zap",
     tagline: "Same-day appointments available",
     description:
       "Toothache, broken tooth, lost crown? We hold emergency slots open every day we are open.",

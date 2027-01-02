@@ -1,170 +1,52 @@
-"use client";
-
-import Image from "next/image";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
-import { Phone, ArrowRight } from "lucide-react";
+/* eslint-disable @next/next/no-img-element -- srcset is hand-set so phones get the small file */
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { BASE_PATH } from "@/lib/base-path";
 import { PRACTICE } from "@/lib/constants";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-type CTAVariant = "default" | "teal" | "minimal";
-
 interface CTABannerProps {
-  heading?: string;
+  heading?: ReactNode;
   subtext?: string;
-  variant?: CTAVariant;
-}
-
-function ParallaxBackground() {
-  const reducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-30%", "30%"]);
-
-  return (
-    <div ref={sectionRef} className="absolute inset-0 overflow-hidden">
-      <motion.div className="absolute inset-x-0 -top-[35%] h-[170%]" style={{ y: reducedMotion ? 0 : y }}>
-        <Image
-          src={`${BASE_PATH}/cta-teeth-figurine.webp`}
-          alt=""
-          aria-hidden="true"
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-      </motion.div>
-    </div>
-  );
+  /** The tooth rolls in beside the words. The home page already has one. */
+  tooth?: boolean;
+  /** Puts a phone call first, for people who should not be filling in a form. */
+  urgent?: boolean;
 }
 
 export function CTABanner({
   heading = "Book your first visit",
-  subtext = "New patients are welcome, and same-week appointments are usually available. If you don't have insurance, ask us about payment plans.",
-  variant = "default",
+  subtext = "New patients are welcome. No insurance? Ask us about payment plans.",
+  tooth = true,
+  urgent = false,
 }: CTABannerProps) {
-  const isTeal = variant === "teal";
-  const isMinimal = variant === "minimal";
-
   return (
-    <section
-      className={`relative overflow-hidden section-y ${
-        isTeal ? "bg-teal-dark" : "bg-navy"
-      }`}
-    >
-      {/* Parallax background photo */}
-      <ParallaxBackground />
-
-      {/* Dark scrim so text stays legible over the photo */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy/85" />
-
-      {/* Layered glows: default only */}
-      {variant === "default" && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 80% at 50% -5%, rgba(45,158,143,0.35), transparent 65%), radial-gradient(40% 50% at 80% 100%, rgba(45,158,143,0.14), transparent 60%)",
-          }}
+    <section className={`relative overflow-hidden bg-sun text-navy ${tooth ? "pb-64 pt-16 md:py-32" : "py-16 md:py-24"}`}>
+      {tooth && (
+        <img
+          src={`${BASE_PATH}/images/tooth/whole-800.webp`}
+          srcSet={`${BASE_PATH}/images/tooth/whole-480.webp 480w, ${BASE_PATH}/images/tooth/whole-800.webp 800w`}
+          sizes="(min-width: 1024px) 420px, (min-width: 768px) 320px, 240px"
+          width={800}
+          height={1182}
+          alt=""
+          loading="lazy"
+          className="rolls pointer-events-none absolute left-1/2 top-[calc(100%-15rem)] h-auto w-[15rem] -translate-x-1/2 md:left-auto md:right-[max(2rem,calc((100vw-80rem)/2))] md:bottom-[-2rem] md:top-auto md:w-[20rem] md:translate-x-0 lg:bottom-auto lg:top-[-3rem] lg:w-[26rem]"
         />
       )}
-
-      {/* Teal variant: navy overlay glow */}
-      {isTeal && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 80% at 50% -5%, rgba(14,31,61,0.4), transparent 65%)",
-          }}
-        />
-      )}
-
-      {/* Minimal variant: single soft centered glow */}
-      {isMinimal && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(50% 60% at 50% 120%, rgba(45,158,143,0.18), transparent 60%)",
-          }}
-        />
-      )}
-
-      {/* Subtle grid: default and contact only */}
-      {!isMinimal && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.8) 0.5px, transparent 0.5px), linear-gradient(90deg, rgba(255,255,255,0.8) 0.5px, transparent 0.5px)",
-            backgroundSize: "52px 52px",
-          }}
-        />
-      )}
-
-      {/* Minimal variant: subtle top border */}
-      {isMinimal && (
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/10" />
-      )}
-
-      <AnimatedSection className="container-page relative text-center">
-        {/* Decorative teal line: default only */}
-        {variant === "default" && (
-          <div className="mx-auto mb-8 h-px w-12 bg-gradient-to-r from-transparent via-teal to-transparent" />
-        )}
-
-        <h2
-          className={`mx-auto max-w-2xl font-bold leading-[1.1] text-white ${
-            isMinimal
-              ? "text-display-sm tracking-[-0.03em]"
-              : "text-display-sm"
-          }`}
-        >
-          {heading}
-        </h2>
-        <p className="mx-auto mt-5 max-w-lg text-lg text-white/60">{subtext}</p>
-
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button
-            href="/contact"
-            size="lg"
-            variant={isTeal ? "outline-white" : "primary"}
-            className={`group w-full sm:w-auto ${
-              isTeal ? "hover:!bg-white hover:!text-teal-dark" : ""
-            }`}
-          >
-            Book Online
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-[3px]"
-              aria-hidden="true"
-            />
+      <div className={`container-page relative grid gap-8 ${tooth ? "" : "items-end md:grid-cols-[1fr_auto]"}`}>
+        <div>
+          <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[0.98]">{heading}</h2>
+          <p className={`mt-5 max-w-[48ch] text-lg ${tooth ? "md:max-w-[32ch] lg:max-w-[48ch]" : ""}`}>{subtext}</p>
+        </div>
+        <div className={`flex flex-col gap-3 sm:flex-row ${tooth ? "" : "md:flex-col"}`}>
+          <Button href={urgent ? PRACTICE.phoneHref : "/contact"} size="lg" className="!bg-navy !text-white hover:!bg-teal-dark">
+            {urgent ? `Call ${PRACTICE.phone}` : "Book a visit"}
           </Button>
-          <Button
-            href={PRACTICE.phoneHref}
-            size="lg"
-            variant="outline-white"
-            className="w-full sm:w-auto"
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            Call {PRACTICE.phone}
+          <Button href={PRACTICE.smsHref} size="lg" variant="outline">
+            {urgent ? "Text us" : `Text ${PRACTICE.phone}`}
           </Button>
         </div>
-
-        {/* Trust footnote */}
-        <p className="mt-8 text-sm text-white/50">
-          {PRACTICE.googleRating} stars on Google &middot; {PRACTICE.reviewCount} patient reviews
-        </p>
-      </AnimatedSection>
+      </div>
     </section>
   );
 }

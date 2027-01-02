@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronsLeftRight } from "lucide-react";
 import type { BeforeAfterPhotos } from "@/lib/images";
@@ -26,6 +26,7 @@ export function BeforeAfter({
   const [pos, setPos] = useState(50); // percent revealed
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const touched = useRef(false);
 
   const updateFromClientX = useCallback((clientX: number) => {
     const el = containerRef.current;
@@ -35,7 +36,35 @@ export function BeforeAfter({
     setPos(Math.min(100, Math.max(0, pct)));
   }, []);
 
+  // The first time it comes into view the handle slides across once, to show it can be moved.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / 1800);
+          if (touched.current) return;
+          setPos(50 + 38 * Math.sin(t * Math.PI * 2) * (1 - t));
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      },
+      { threshold: 0.7 },
+    );
+    seen.observe(el);
+    return () => {
+      seen.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const onPointerDown = (e: React.PointerEvent) => {
+    touched.current = true;
     dragging.current = true;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
     updateFromClientX(e.clientX);
@@ -49,6 +78,7 @@ export function BeforeAfter({
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    touched.current = true;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) e.preventDefault();
     if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 4));
     if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 4));
@@ -124,18 +154,18 @@ export function BeforeAfter({
         </div>
       </div>
       {/* Kept below the photo so they never cover the area being compared. */}
-      <div className="mt-3 flex justify-center gap-2">
-        <button type="button" onClick={() => setPos(100)} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show before</button>
-        <button type="button" onClick={() => setPos(0)} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show after</button>
+      <div className="mt-4 flex gap-2">
+        <button type="button" onClick={() => { touched.current = true; setPos(100); }} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show before</button>
+        <button type="button" onClick={() => { touched.current = true; setPos(0); }} className="min-h-11 rounded-md border-hair border-subtle bg-white px-3 text-sm text-charcoal transition-colors hover:border-teal hover:text-teal-dark">Show after</button>
       </div>
-      <figcaption className="mt-2 text-center text-xs text-warmgray">
+      <figcaption className="mt-3 text-sm">
         Representative case photo
         {credit.author ? ` by ${credit.author}` : ""} via{" "}
         <a
           href={credit.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-teal-dark"
+          className="underline underline-offset-2"
         >
           Wikimedia Commons
         </a>

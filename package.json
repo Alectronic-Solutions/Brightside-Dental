@@ -4,12 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/secure.mjs",
     "start": "node scripts/preview.cjs",
     "lint": "eslint app components lib --ext .ts,.tsx"
   },
   "dependencies": {
-    "framer-motion": "^11.3.8",
     "lucide-react": "^0.414.0",
     "next": "^15.5.26",
     "react": "^19.2.7",

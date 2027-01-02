@@ -1,11 +1,11 @@
 {
   "name": "Brightside Dental",
   "short_name": "Brightside",
-  "description": "Brightside Dental in Sacramento, CA. General, cosmetic, and emergency dental care. Accepting new patients.",
+  "description": "Demo site for a fictional Sacramento dental office.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0E1F3D",
-  "theme_color": "#2D9E8F",
+  "background_color": "#137A6E",
+  "theme_color": "#137A6E",
   "icons": [
     {
       "src": "icon.svg",

@@ -1,33 +1,29 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/Hero";
-import { ServicesStrip } from "@/components/home/ServicesStrip";
-import { WhyBrightside } from "@/components/home/WhyBrightside";
-import { Testimonials } from "@/components/home/Testimonials";
-import { InsuranceStrip } from "@/components/home/InsuranceStrip";
-import { MeetTheDoctor } from "@/components/home/MeetTheDoctor";
-import { HomeFaq } from "@/components/home/HomeFaq";
-import { VisitUs } from "@/components/home/VisitUs";
+import { BeforeYouBook } from "@/components/home/BeforeYouBook";
+import { Estimate } from "@/components/home/Estimate";
+import { Opening } from "@/components/home/Opening";
+import { People } from "@/components/home/People";
+import { Reasons } from "@/components/home/Reasons";
+import { ToothStory } from "@/components/home/ToothStory";
 import { CTABanner } from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Dentist in Sacramento, CA",
+  title: { absolute: "Brightside Dental | Dentist in Sacramento, CA (demo site)" },
   description:
-    "Brightside Dental is Sacramento's highest-rated dental practice: general, cosmetic, implant, Invisalign, and emergency care. Accepting new patients with same-week appointments.",
+    "See your tooth on screen, hear the problem in plain words, and get the price before any work starts. Brightside is a fictional practice and a demo site by Alectronic Solutions.",
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <ServicesStrip />
-      <WhyBrightside />
-      <MeetTheDoctor />
-      <Testimonials />
-      <InsuranceStrip />
-      <HomeFaq />
-      <VisitUs />
-      <CTABanner />
+      <Opening />
+      <ToothStory />
+      <CTABanner tooth={false} heading={<>Come in at $45, not <span className="strike">$2,400</span></>} subtext="Most of these start as something you can't feel. A checkup is how we find it first." />
+      <Reasons />
+      <Estimate />
+      <People />
+      <BeforeYouBook />
     </>
   );
 }

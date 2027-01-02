@@ -6,17 +6,13 @@ type Variant = "primary" | "outline" | "ghost" | "outline-white";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none text-center whitespace-normal [&>svg]:shrink-0";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-60 text-center [&>svg]:shrink-0";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-teal-dark text-white hover:bg-navy shadow-[0_2px_8px_rgba(45,158,143,0.15)] hover:shadow-[0_8px_24px_rgba(45,158,143,0.32)] transition-shadow duration-200",
-  outline:
-    "border-hair border-teal-dark text-teal-dark hover:bg-teal-light bg-transparent",
-  ghost:
-    "text-white border-hair border-[rgba(255,255,255,0.25)] hover:border-[rgba(255,255,255,0.55)] hover:bg-white/5 bg-transparent",
-  "outline-white":
-    "border-hair border-white/70 text-white hover:bg-white hover:text-navy bg-transparent",
+  primary: "bg-sun text-navy hover:bg-sun-dark",
+  outline: "border-2 border-navy text-navy hover:bg-navy hover:text-white",
+  ghost: "border-2 border-white text-white hover:bg-white hover:text-navy",
+  "outline-white": "border-2 border-white text-white hover:bg-white hover:text-navy",
 };
 
 const sizes: Record<Size, string> = {
@@ -59,7 +55,7 @@ export function Button(props: AsButton | AsLink) {
     const isInternal = href.startsWith("/") && !href.startsWith("//");
     if (isInternal) {
       return (
-        <Link href={href} className={classes} {...(linkRest as object)}>
+        <Link href={href} prefetch={href === "/" ? false : undefined} className={classes} {...(linkRest as object)}>
           {children}
         </Link>
       );

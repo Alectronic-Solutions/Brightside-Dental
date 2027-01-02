@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 interface FaqJumpNavProps {
-  groups: { id: string; label: string; count: number }[];
+  groups: { id: string; label: string }[];
 }
 
 /**
@@ -20,18 +20,21 @@ export function FaqJumpNav({ groups }: FaqJumpNavProps) {
       .map((g) => document.getElementById(g.id))
       .filter((el): el is HTMLElement => el !== null);
 
-    // A group counts as active once its top passes the upper third of the viewport.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // The current group is the last one whose top has passed 40% of the screen.
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const passed = sections.filter((el) => el.getBoundingClientRect().top < window.innerHeight * 0.4);
+      setActive((passed.at(-1) ?? sections[0])?.id);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+    };
   }, [groups]);
 
   useEffect(() => {
@@ -40,18 +43,18 @@ export function FaqJumpNav({ groups }: FaqJumpNavProps) {
     if (!list || !pill) return;
     // Scroll the strip only, never the page.
     const target = pill.offsetLeft - (list.clientWidth - pill.offsetWidth) / 2;
-    list.scrollTo({ left: target, behavior: "smooth" });
+    list.scrollTo({ left: target, behavior: "instant" });
   }, [active]);
 
   return (
-    <div className="sticky top-[68px] z-30 border-b-hair border-subtle bg-white/95 backdrop-blur-sm lg:top-[100px]">
+    <div className="sticky top-[72px] z-30 border-b-hair border-subtle bg-white/95 backdrop-blur-sm">
       <nav aria-label="FAQ categories" className="container-page relative">
         <div
           ref={listRef}
           className="no-scrollbar relative -mx-5 overflow-x-auto px-5 py-3 sm:mx-0 sm:px-0"
         >
-          {/* w-max + mx-auto centers the row when it fits and scrolls cleanly when it doesn't */}
-          <div className="mx-auto flex w-max gap-2">
+          {/* w-max lets the row scroll cleanly when it does not fit */}
+          <div className="flex w-max gap-2">
             {groups.map((g) => {
               const isActive = g.id === active;
               return (
@@ -62,21 +65,13 @@ export function FaqJumpNav({ groups }: FaqJumpNavProps) {
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => setActive(g.id)}
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-2 rounded-md border-hair px-3.5 py-2 text-sm font-medium transition-colors",
+                    "inline-flex shrink-0 items-center gap-2 min-h-11 rounded-xl border-2 px-3.5 text-[0.95rem] font-semibold transition-colors",
                     isActive
-                      ? "border-teal bg-teal text-white"
-                      : "border-subtle text-warmgray hover:border-teal/40 hover:text-teal-dark",
+                      ? "border-navy bg-navy text-white"
+                      : "border-transparent text-navy hover:bg-teal-light",
                   )}
                 >
                   {g.label}
-                  <span
-                    className={cn(
-                      "text-xs tabular-nums",
-                      isActive ? "text-white/75" : "text-warmgray/70",
-                    )}
-                  >
-                    {g.count}
-                  </span>
                 </a>
               );
             })}
